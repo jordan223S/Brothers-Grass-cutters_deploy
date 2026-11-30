@@ -2,16 +2,25 @@
 
 Website for Brothers Grass-Cutters, a lawn mowing business in Truganina serving all of Melbourne.
 
-## What is in here
-- `index.html` is the whole site in one file: services, a booking request form with a live estimate, a "My bookings" tab, the $49.99 monthly maintenance plan, and an admin tab.
-- `assets/logo.svg` is the logo.
-- `assets/flyer-A5.png` and `assets/flyer-A5.pdf` are the A5 letterbox flyer.
+- `index.html` is the whole site in one file: services, a booking request form with a live estimate, and a monthly plan request form.
+- `assets/` holds the logo and the A5 flyer.
 
-## Important: where the bookings live
-The booking, sign-in and admin features run on claude.ai, which provides the saved data and the viewer's identity. Opened anywhere else (for example GitHub Pages), the page still shows the services and prices, but bookings cannot be saved. The form then shows a summary for the customer to text to 0478 119 382. Running the full booking system on its own hosting needs a backend and a database.
+## How bookings reach you
+Both forms (`booking` and `plan-request`) are Netlify Forms. When someone submits one, it appears in the Netlify dashboard under Forms, and you can be emailed each time. Every booking includes a Google Maps link to the address. If a form cannot send, the customer sees a summary to text to 0478 119 382.
 
-## Stripe (monthly plan)
-Near the top of the script in `index.html`, set `PLAN_PAY_URL` (a Stripe Payment Link for the $49.99 monthly plan) and `PLAN_MANAGE_URL` (the Stripe customer portal link). Both must start with `https://`.
+## Deploy on Netlify
+1. Put these files in the root of the GitHub repository (index.html at the top level, not inside a folder).
+2. On netlify.com choose Add new site, Import an existing project, GitHub, then pick this repository.
+3. Leave the build command and publish directory empty and deploy.
+4. In Site configuration, change the site name, for example brothersgrasscutters, to get brothersgrasscutters.netlify.app.
+5. After the first deploy, open Forms in the Netlify dashboard. `booking` and `plan-request` should be listed. If not, trigger a redeploy.
+6. Add an email alert: Forms, Form notifications, Add notification, Email notification, pick each form and enter your email.
+7. Send a test booking from your phone and check it arrives.
 
-## Prices
-Mowing $50 to $100 per yard (small $50, medium $75, large $100), weed pulling $25 add-on, maintenance plan $49.99 per month.
+Menu names on Netlify can change slightly over time.
+
+## Monthly plan
+The plan form collects requests only. After checking the customer has booked before, send them your Stripe payment link by text. Stripe handles the monthly charge and lets customers cancel.
+
+## Not included
+There are no customer accounts, in-site admin page or automatic re-cut reminders. The Netlify Forms list is your booking list, and it can usually be exported as a CSV.

@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Brothers Grass-Cutters</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Lawn mowing in Truganina and across Melbourne. Front and back yards from $50. Pay after the job.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2220%22%20fill%3D%22%23F5B800%22/%3E%3Cpath%20d%3D%22M13%2031C12%2025%2014%2019%2019%2015C20%2021%2019%2027%2017%2031Z%22%20fill%3D%22%231E7A45%22/%3E%3Cpath%20d%3D%22M22%2031C21%2022%2023%2014%2030%208C31%2016%2030%2025%2027%2031Z%22%20fill%3D%22%231E7A45%22/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
+
 /* Layout: bright green top band with mowing stripes carries nav + hero; light content sections below; booking, account and admin are views swapped by hash. */
 :root{
   --bg:#EEF1EA; --surface:#FAFBF8; --fg:#17231B; --muted:#55615A; --line:#D7DDCE;
@@ -200,13 +202,11 @@ footer b{color:var(--fg)}
 .copy-fallback{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit;font-size:.92rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
 .notice>pre{white-space:pre-wrap;word-break:break-all}
 [hidden]{display:none!important}
+
 </style>
 </head>
 <body>
-
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <pattern id="mow" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)"><rect width="24" height="48" fill="#5DB26A"/><rect x="24" width="24" height="48" fill="#4C9E5A"/></pattern>
   <symbol id="logoMark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#F5B800"/><path d="M13 31C12 25 14 19 19 15C20 21 19 27 17 31Z" fill="#1E7A45"/><path d="M22 31C21 22 23 14 30 8C31 16 30 25 27 31Z" fill="#1E7A45"/><path d="M9 32H33" stroke="#12263F" stroke-width="3" stroke-linecap="round"/></symbol>
 </defs></svg>
 <div class="top">
@@ -216,8 +216,7 @@ footer b{color:var(--fg)}
       <div class="tabs">
         <a href="#home" data-tab="home">Services</a>
         <a href="#book" data-tab="book">Book a cut</a>
-        <a href="#account" data-tab="account">My bookings</a>
-        <a href="#admin" data-tab="admin" id="adminTab" hidden>Admin</a>
+        <a href="#plan" data-tab="plan">Monthly plan</a>
       </div>
     </nav>
     <div class="hero" id="hero">
@@ -227,7 +226,7 @@ footer b{color:var(--fg)}
         <p class="lead">Brothers Grass-Cutters mow front and back yards across Melbourne. Tell us the size, pick a day, and pay after the job is done.</p>
         <div class="cta-row">
           <a class="btn primary" href="#book">Book a cut</a>
-          <a class="btn ghost" href="#account">Manage my bookings</a>
+          <a class="btn ghost" href="#plan">Monthly plan</a>
         </div>
         <ul class="trust"><li>Pay after the job</li><li>Price confirmed first</li><li>Based in Truganina</li></ul>
       </div>
@@ -241,7 +240,7 @@ footer b{color:var(--fg)}
           <li>Billed automatically each month</li>
           <li>Cancel any time</li>
         </ul>
-        <a class="btn primary" href="#account">Check my eligibility</a>
+        <a class="btn primary" href="#plan">Join the plan</a>
       </div>
     </div>
   </div>
@@ -251,7 +250,6 @@ footer b{color:var(--fg)}
 <div class="wrap">
 <main>
 
-<!-- HOME -->
 <section data-view="home" aria-labelledby="svcH">
   <div class="sec-head">
     <div class="kicker">What we do</div>
@@ -319,48 +317,53 @@ footer b{color:var(--fg)}
     <p>Fill this in and we will contact you to confirm the day. Phone number is required, email is optional.</p>
   </div>
   <div id="bookNotice"></div>
-  <form class="form" id="bookForm" novalidate>
+  <form class="form" id="bookForm" name="booking" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="booking">
+    <p class="sr" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <input type="hidden" name="estimate" id="fEstimate">
+    <input type="hidden" name="services" id="fServices">
+    <input type="hidden" name="map_link" id="fMap">
     <label>Your name
-      <input type="text" id="fName" autocomplete="name" required>
+      <input type="text" id="fName" name="name" autocomplete="name" required>
     </label>
     <label>Phone number
-      <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" required>
+      <input type="tel" id="fPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" required>
     </label>
     <label class="full">Email <span class="opt">(optional)</span>
-      <input type="email" id="fEmail" autocomplete="email">
+      <input type="email" id="fEmail" name="email" autocomplete="email">
     </label>
     <label class="full">Address <span class="opt">(street, suburb and postcode)</span>
-      <input type="text" id="fAddress" autocomplete="street-address" placeholder="12 Example St, Truganina VIC 3029" required>
+      <input type="text" id="fAddress" name="address" autocomplete="street-address" placeholder="12 Example St, Truganina VIC 3029" required>
     </label>
     <label>Front yard size
-      <select id="fFront">
+      <select id="fFront" name="front_yard">
         <option value="">No front yard mow</option>
-        <option value="small">Small, $50</option>
-        <option value="medium">Medium, $75</option>
-        <option value="large">Large, $100</option>
+        <option value="Small">Small, $50</option>
+        <option value="Medium">Medium, $75</option>
+        <option value="Large">Large, $100</option>
       </select>
     </label>
     <label>Back yard size
-      <select id="fBack">
+      <select id="fBack" name="back_yard">
         <option value="">No back yard mow</option>
-        <option value="small">Small, $50</option>
-        <option value="medium">Medium, $75</option>
-        <option value="large">Large, $100</option>
+        <option value="Small">Small, $50</option>
+        <option value="Medium">Medium, $75</option>
+        <option value="Large">Large, $100</option>
       </select>
     </label>
-    <label class="check full" for="fWeeds"><input type="checkbox" id="fWeeds"> Add weed pulling for $25</label>
+    <label class="check full" for="fWeeds"><input type="checkbox" id="fWeeds" name="weed_pulling" value="Yes"> Add weed pulling for $25</label>
     <label>Preferred day
-      <input type="date" id="fDate" required>
+      <input type="date" id="fDate" name="preferred_day" required>
     </label>
     <label>Preferred time
-      <select id="fWindow">
+      <select id="fWindow" name="preferred_time">
         <option value="Any time">Any time</option>
         <option value="Morning">Morning</option>
         <option value="Afternoon">Afternoon</option>
       </select>
     </label>
     <label class="full">Anything we should know <span class="opt">(optional)</span>
-      <textarea id="fNotes" placeholder="Gate code, dogs in the yard, long grass..."></textarea>
+      <textarea id="fNotes" name="notes" placeholder="Gate code, dogs in the yard, long grass..."></textarea>
     </label>
     <div class="estimate full" aria-live="polite">
       <div><div class="hint">Estimated total</div><div class="amt" id="estAmt">$0</div></div>
@@ -371,28 +374,46 @@ footer b{color:var(--fg)}
   </form>
 </section>
 
-<!-- ACCOUNT -->
-<section data-view="account" hidden aria-labelledby="accH">
+<!-- PLAN -->
+<section data-view="plan" hidden aria-labelledby="planPageH">
   <div class="sec-head">
-    <h1 class="view-title" id="accH">My bookings</h1>
-    <p id="accSub">Your requests and your maintenance plan.</p>
+    <h1 class="view-title" id="planPageH">Monthly maintenance plan</h1>
+    <p>We keep your front and back yards tidy for $49.99 a month. It is open to customers we have already done a job for.</p>
   </div>
-  <div id="accBody"></div>
-</section>
-
-<!-- ADMIN -->
-<section data-view="admin" hidden aria-labelledby="admH">
-  <div class="sec-head">
-    <h1 class="view-title" id="admH">Bookings admin</h1>
-    <p>Every request from every customer. Only people with edit access to this page can see this tab.</p>
-  </div>
-  <div id="admBody"></div>
+  <ul class="points" style="margin-bottom:28px">
+    <li><b>Billed automatically</b><span>One payment each month through a secure payment link. Cancel any time.</span></li>
+    <li><b>Front and back yard</b><span>A regular cut so the lawn never gets away from you.</span></li>
+    <li><b>How to join</b><span>Send the request below. We check your booking history and text you the payment link.</span></li>
+  </ul>
+  <div id="planNotice"></div>
+  <form class="form" id="planForm" name="plan-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="plan-request">
+    <p class="sr" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <label>Your name
+      <input type="text" id="pName" name="name" autocomplete="name" required>
+    </label>
+    <label>Phone number
+      <input type="tel" id="pPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" required>
+    </label>
+    <label class="full">Email <span class="opt">(optional)</span>
+      <input type="email" id="pEmail" name="email" autocomplete="email">
+    </label>
+    <label class="full">Address of the yard <span class="opt">(street, suburb and postcode)</span>
+      <input type="text" id="pAddress" name="address" autocomplete="street-address" required>
+    </label>
+    <label class="full">When did we last cut your lawn? <span class="opt">(optional)</span>
+      <input type="text" id="pLast" name="last_cut" placeholder="Roughly, for example early November">
+    </label>
+    <input type="hidden" name="map_link" id="pMap">
+    <div class="full err" id="planErr" role="alert"></div>
+    <div class="full"><button type="submit" class="btn primary" id="planBtn">Request the plan</button></div>
+  </form>
 </section>
 
 </main>
 
 <footer>
-  <div style="display:flex;gap:12px;align-items:center"><svg class="logo" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true" style="width:44px;height:44px"><use href="#logoMark"/></svg><div><b>Brothers Grass-Cutters</b><br>Based in Truganina, servicing all of Melbourne</div></div>
+  <div style="display:flex;gap:12px;align-items:center"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true" style="width:44px;height:44px"><use href="#logoMark"/></svg><div><b>Brothers Grass-Cutters</b><br>Based in Truganina, servicing all of Melbourne</div></div>
   <div>Call or text <b class="phone-text">0478 119 382</b><br>Pay after the job</div>
 </footer>
 </div>
@@ -400,24 +421,14 @@ footer b{color:var(--fg)}
 <script>
 (function(){
 'use strict';
-var PRICES={small:50,medium:75,large:100}, SIZE_LABEL={small:'Small',medium:'Medium',large:'Large'};
-var WEED=25, PLAN_PRICE='$49.99', PHONE='0478 119 382';
-/* Paste the two Stripe links here (both must start with https://). Leave empty until they exist. */
-var PLAN_PAY_URL='';     /* Stripe Payment Link for the $49.99 monthly plan */
-var PLAN_MANAGE_URL='';  /* Stripe customer portal link where customers cancel or update their card */
-function okUrl(u){return typeof u==='string'&&/^https:\/\//.test(u);}
-var VIEWS=['home','book','account','admin'];
-var db=null, uid=null, isAdmin=false;
-var myDoc=null, rows=null, adminFilter='open', adminErr='', accErr='';
-var writeChain=Promise.resolve();
-
+var PRICES={Small:50,Medium:75,Large:100};
+var WEED=25, PHONE='0478 119 382', VIEWS=['home','book','plan'];
 function $(id){return document.getElementById(id);}
 function h(tag,props){
   var el=document.createElement(tag), kids=Array.prototype.slice.call(arguments,2), k;
   props=props||{};
   for(k in props){var v=props[k];
     if(k==='class')el.className=v;
-    else if(k.indexOf('on')===0)el.addEventListener(k.slice(2),v);
     else if(v!==false&&v!=null)el.setAttribute(k,v===true?'':v);}
   (function add(list){list.forEach(function(c){
     if(Array.isArray(c))return add(c);
@@ -430,60 +441,39 @@ function prettyDate(iso){
   var d=new Date(iso+'T00:00:00');
   return isNaN(d)?iso:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
 }
-function cap(name){
-  try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(name)).catch(function(){return null;}):Promise.resolve(null);}
-  catch(e){return Promise.resolve(null);}
-}
-function queue(fn){writeChain=writeChain.then(fn,fn);return writeChain;}
+function normPhone(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('61')===0&&d.length===11)d='0'+d.slice(2);return d;}
+function phoneOk(p){var d=normPhone(p);return /^04\d{8}$/.test(d)||/^0[2378]\d{8}$/.test(d);}
+function mapUrl(a){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a+', Australia');}
 
 /* ---------- routing ---------- */
 function route(){
   var v=(location.hash||'').slice(1)||'home';
-  if(VIEWS.indexOf(v)<0||(v==='admin'&&!isAdmin))v='home';
+  if(VIEWS.indexOf(v)<0)v='home';
   document.querySelectorAll('[data-view]').forEach(function(s){s.hidden=s.getAttribute('data-view')!==v;});
   $('hero').hidden=v!=='home';
   document.querySelectorAll('[data-tab]').forEach(function(a){
     if(a.getAttribute('data-tab')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  $('adminTab').hidden=!(isAdmin&&v==='admin');
 }
 window.addEventListener('hashchange',function(){route();window.scrollTo(0,0);});
 
-/* ---------- helpers on data ---------- */
-function jobEstimate(j){
-  var t=0; if(j.front)t+=PRICES[j.front]||0; if(j.back)t+=PRICES[j.back]||0; if(j.weeds)t+=WEED; return t;
-}
-function jobServices(j){
-  var s=[]; if(j.front)s.push('Front yard ('+SIZE_LABEL[j.front]+')'); if(j.back)s.push('Back yard ('+SIZE_LABEL[j.back]+')'); if(j.weeds)s.push('Weed pulling');
-  return s.join(', ')||'No services listed';
-}
-function eligibleForPlan(doc){
-  return !!(doc&&doc.jobs&&doc.jobs.some(function(j){return j.status==='done';}));
-}
-function pill(status){return h('span',{class:'pill '+status},status==='new'?'New':status.charAt(0).toUpperCase()+status.slice(1));}
-
-/* ---------- booking form ---------- */
-function updateEstimate(){
-  var t=0, f=$('fFront').value, b=$('fBack').value;
+/* ---------- estimate ---------- */
+function estimate(){
+  var t=0,f=$('fFront').value,b=$('fBack').value;
   if(f)t+=PRICES[f]; if(b)t+=PRICES[b]; if($('fWeeds').checked)t+=WEED;
-  $('estAmt').textContent=money(t);
+  return t;
 }
+function updateEstimate(){$('estAmt').textContent=money(estimate());}
 ['fFront','fBack','fWeeds'].forEach(function(id){$(id).addEventListener('change',updateEstimate);});
-(function setMinDate(){
+(function(){
   var d=new Date(Date.now()+86400000), p=function(n){return String(n).padStart(2,'0');};
   $('fDate').min=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
 })();
 
-function summaryText(c,j){
-  return ['Booking request, Brothers Grass-Cutters',
-    'Name: '+c.name,'Phone: '+c.phone,c.email?'Email: '+c.email:null,'Address: '+c.address,
-    'Services: '+jobServices(j),'Preferred: '+prettyDate(j.date)+', '+j.window,
-    j.notes?'Notes: '+j.notes:null,'Estimate: '+money(jobEstimate(j))].filter(Boolean).join('\n');
-}
-function showNotice(kind,title,body,extra){
-  var box=$('bookNotice'); box.textContent='';
-  box.append(h('div',{class:'notice'+(kind==='warn'?' warn':''),style:'margin-bottom:22px',role:'status'},
-    h('b',null,title),h('p',null,body),extra));
-  box.scrollIntoView({block:'nearest'});
+/* ---------- sending ---------- */
+function post(form){
+  return fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams(new FormData(form)).toString()})
+  .then(function(r){if(!r.ok)throw new Error('http '+r.status);});
 }
 function copyButton(text,pre){
   var btn=h('button',{type:'button',class:'btn line small'},'Copy details');
@@ -493,339 +483,59 @@ function copyButton(text,pre){
   });
   return btn;
 }
-function showFallback(reason,c,j){
-  var text=summaryText(c,j), pre=h('pre',null,text);
-  var why=reason==='guest'
-    ?'Saving bookings online needs you to be signed in to Claude when you open this page, and that is not the case here.'
-    :'We could not save this booking online from here.';
-  showNotice('warn','Your request has not been sent yet',
-    why+' Please text or call '+PHONE+' with the details below and we will lock in your day.',
-    [pre,h('div',{class:'actions'},copyButton(text,pre))]);
+function notice(boxId,warn,title,body,extra){
+  var box=$(boxId); box.textContent='';
+  box.append(h('div',{class:'notice'+(warn?' warn':''),style:'margin-bottom:22px',role:'status'},h('b',null,title),h('p',null,body),extra));
+  box.scrollIntoView({block:'nearest'});
+}
+function fallback(boxId,text){
+  var pre=h('pre',null,text);
+  notice(boxId,true,'Your request has not been sent yet','We could not send this from here. Please text or call '+PHONE+' with the details below and we will lock in your day.',[pre,h('div',{class:'actions'},copyButton(text,pre))]);
 }
 
 $('bookForm').addEventListener('submit',function(e){
   e.preventDefault();
   var err=$('formErr'); err.textContent='';
   var c={name:$('fName').value.trim(),phone:$('fPhone').value.trim(),email:$('fEmail').value.trim(),address:$('fAddress').value.trim()};
-  var j={id:'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),
-    front:$('fFront').value||null,back:$('fBack').value||null,weeds:$('fWeeds').checked,
-    date:$('fDate').value,window:$('fWindow').value,notes:$('fNotes').value.trim(),status:'new'};
-  j.estimate=jobEstimate(j);
+  var front=$('fFront').value, back=$('fBack').value, weeds=$('fWeeds').checked, date=$('fDate').value, win=$('fWindow').value, notes=$('fNotes').value.trim();
   if(!c.name)return err.textContent='Please enter your name.';
-  if(!phoneKind(c.phone))return err.textContent='Enter an Australian phone number, like 0478 119 382.';
+  if(!phoneOk(c.phone))return err.textContent='Enter an Australian phone number, like 0478 119 382.';
   if(c.email&&!/^\S+@\S+\.\S+$/.test(c.email))return err.textContent='That email does not look right. Fix it or leave it blank.';
   if(c.address.length<8)return err.textContent='Please enter the full address with street, suburb and postcode so we can find the yard.';
-  if(!j.front&&!j.back)return err.textContent='Choose a front yard, a back yard, or both.';
-  if(!j.date)return err.textContent='Pick the day you would like us to come.';
-  if(!(db&&uid))return showFallback('guest',c,j);
+  if(!front&&!back)return err.textContent='Choose a front yard, a back yard, or both.';
+  if(!date)return err.textContent='Pick the day you would like us to come.';
+  var services=[]; if(front)services.push('Front yard ('+front+')'); if(back)services.push('Back yard ('+back+')'); if(weeds)services.push('Weed pulling');
+  $('fEstimate').value=money(estimate()); $('fServices').value=services.join(', '); $('fMap').value=mapUrl(c.address);
+  var summary=['Booking request, Brothers Grass-Cutters','Name: '+c.name,'Phone: '+c.phone,c.email?'Email: '+c.email:null,'Address: '+c.address,'Services: '+services.join(', '),'Preferred: '+prettyDate(date)+', '+win,notes?'Notes: '+notes:null,'Estimate: '+money(estimate())].filter(Boolean).join('\n');
   var btn=$('submitBtn'); btn.disabled=true; btn.textContent='Sending...';
-  queue(function(){
-    var ref=db.doc('bookings/'+uid);
-    return ref.get().then(function(s){
-      var cur=s.exists?s.data():{};
-      var jobs=(cur.jobs||[]).concat([j]);
-      var next=Object.assign({},cur,{name:c.name,phone:c.phone,email:c.email,address:c.address,jobs:jobs,updated:Date.now()});
-      return ref.set(next);
-    });
-  }).then(function(){
-    showNotice('ok','Request received',
-      'Thanks '+c.name.split(' ')[0]+'. We will contact you on '+c.phone+' to confirm your day. You can follow it under My bookings.',
-      h('div',{class:'actions'},h('a',{class:'btn primary small',href:'#account'},'See my bookings')));
+  post($('bookForm')).then(function(){
+    notice('bookNotice',false,'Request received','Thanks '+c.name.split(' ')[0]+'. We will contact you on '+c.phone+' to confirm your day.');
     $('bookForm').reset(); updateEstimate();
-  }).catch(function(){showFallback('failed',c,j);})
+  }).catch(function(){fallback('bookNotice',summary);})
   .then(function(){btn.disabled=false;btn.textContent='Send booking request';});
 });
 
-/* ---------- my bookings ---------- */
-function renderAccount(){
-  var body=$('accBody'); body.textContent='';
-  if(!uid||!db){
-    body.append(h('div',{class:'notice warn'},
-      h('b',null,'Sign in to see your bookings'),
-      h('p',null,'Bookings are tied to your Claude sign-in. Open this page while signed in to save and track bookings here.'),
-      h('p',{class:'meta'},'You can always book by call or text on '+PHONE+'.'),
-      h('div',{class:'actions'},h('a',{class:'btn primary small',href:'#book'},'Book a cut'))));
-    return;
-  }
-  var jobs=(myDoc&&myDoc.jobs)||[];
-  var wrap=h('div',{class:'list'});
-  if(accErr)wrap.append(h('div',{class:'err',role:'alert'},accErr));
-  var planBox=h('div',{class:'notice'});
-  var plan=myDoc&&myDoc.plan, elig=eligibleForPlan(myDoc);
-  planBox.append(h('div',{class:'job-top'},h('b',null,'Maintenance plan, '+PLAN_PRICE+' every month'),plan?pill(plan.status):null));
-  if(plan&&plan.status==='requested')planBox.append(h('p',null,'Your plan request is in. We will contact you to start it.'));
-  else if(plan&&plan.status==='active'){
-    planBox.append(h('p',null,'Your plan is active. We visit every month to maintain the front and back yard.'));
-    planBox.append(okUrl(PLAN_MANAGE_URL)
-      ?h('div',{class:'actions'},h('a',{class:'btn line small',href:PLAN_MANAGE_URL,target:'_blank',rel:'noopener'},'Manage or cancel my plan'))
-      :h('p',{class:'hint'},'To stop the plan at any time, call or text '+PHONE+'.'));
-  }
-  else if(plan&&plan.status==='paused')planBox.append(h('p',null,'Your plan is paused. Call or text '+PHONE+' to restart it.'));
-  else if(elig){
-    planBox.append(h('p',null,'You have booked with us before, so you can join. We keep your front and back yards maintained every month.'));
-    planBox.append(h('p',{class:'hint'},'Billed automatically each month. Cancel any time.'));
-    planBox.append(h('div',{class:'actions'},okUrl(PLAN_PAY_URL)
-      ?h('a',{class:'btn primary small',href:PLAN_PAY_URL,target:'_blank',rel:'noopener',onclick:requestPlan},'Subscribe, '+PLAN_PRICE+' a month')
-      :h('button',{class:'btn primary small',type:'button',onclick:requestPlan},'Request the maintenance plan')));
-  }else planBox.append(h('p',null,'The plan opens up once we have completed your first job. After that you can join here in one tap.'));
-  wrap.append(planBox);
-  if(!jobs.length){
-    wrap.append(h('div',{class:'empty'},h('p',null,'No bookings yet.'),h('div',{class:'actions',style:'justify-content:center;margin-top:12px'},h('a',{class:'btn primary small',href:'#book'},'Book your first cut'))));
-  }else{
-    jobs.slice().sort(function(a,b){return b.created-a.created;}).forEach(function(j){
-      var card=h('div',{class:'job'},
-        h('div',{class:'job-top'},h('b',null,prettyDate(j.date)+', '+j.window),pill(j.status)),
-        h('div',null,jobServices(j)),
-        h('div',{class:'meta'},(myDoc.address||'')+' · Estimate '+money(j.estimate!=null?j.estimate:jobEstimate(j))));
-      if(j.status==='new'||j.status==='confirmed')
-        card.append(h('div',{class:'actions'},h('button',{class:'btn line small',type:'button',onclick:function(){cancelMine(j.id);}},'Cancel this booking')));
-      wrap.append(card);
-    });
-  }
-  body.append(wrap);
-}
-function writeMine(mutator){
-  accErr='';
-  return queue(function(){
-    var ref=db.doc('bookings/'+uid);
-    return ref.get().then(function(s){
-      if(!s.exists)return;
-      var next=mutator(Object.assign({},s.data()));
-      next.updated=Date.now();
-      return ref.set(next);
-    });
-  }).catch(function(){accErr='That change did not save. Please try again, or call '+PHONE+'.';renderAccount();});
-}
-function requestPlan(){
-  writeMine(function(d){if(!eligibleForPlan(d))return d; d.plan={status:'requested',at:Date.now()};return d;});
-}
-function cancelMine(id){
-  writeMine(function(d){d.jobs=(d.jobs||[]).map(function(j){return j.id===id&&(j.status==='new'||j.status==='confirmed')?Object.assign({},j,{status:'cancelled'}):j;});return d;});
-}
-
-/* ---------- admin ---------- */
-var SITE_URL='https://claude.ai/artifact/WufZ2nZ1K6szw5Wq77mte8';
-var GROUPS=['Today','Tomorrow','This week','Later','Past','No date'];
-var admRefs=null, adminSearch='';
-function dayDiff(iso){var t=new Date();t.setHours(0,0,0,0);var d=new Date(iso+'T00:00:00');return Math.round((d-t)/86400000);}
-function groupName(iso){var n=dayDiff(iso);if(isNaN(n))return 'No date';if(n<0)return 'Past';if(n===0)return 'Today';if(n===1)return 'Tomorrow';if(n<=7)return 'This week';return 'Later';}
-function confirmText(c,j){
-  var first=(c.name||'there').split(' ')[0];
-  return 'Hi '+first+', it is Brothers Grass-Cutters. We can do your '+jobServices(j).toLowerCase()+' on '+prettyDate(j.date)+' ('+String(j.window).toLowerCase()+'). Estimated price '+money(j.estimate!=null?j.estimate:jobEstimate(j))+'. We confirm the final price before we start and you pay after the job. Reply YES to lock it in.';
-}
-function copyMsgBtn(label,text,host,kind){
-  var b=h('button',{type:'button',class:'btn small '+(kind||'line')},label);
-  b.addEventListener('click',function(){
-    function show(){
-      var hostEl=typeof host==='function'?host():host; if(!hostEl)return;
-      var old=hostEl.querySelector('.copy-fallback'); if(old)old.remove();
-      var pre=h('pre',{class:'copy-fallback'},text); hostEl.append(pre);
-      var r=document.createRange(); r.selectNodeContents(pre); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      b.textContent='Select and copy the text below';
-    }
-    try{navigator.clipboard.writeText(text).then(function(){b.textContent='Copied';},show);}catch(e){show();}
-  });
-  return b;
-}
-function mapLink(addr){
-  return h('a',{class:'btn line small',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr+', Australia'),target:'_blank',rel:'noopener'},'Open in Maps');
-}
-function confirmBtn(label,onYes){
-  var b=h('button',{type:'button',class:'btn small line'},label), t=null;
-  b.addEventListener('click',function(){
-    if(t){clearTimeout(t);t=null;onYes();return;}
-    b.textContent='Tap again to delete';
-    t=setTimeout(function(){t=null;b.textContent=label;},4000);
-  });
-  return b;
-}
-function deleteJob(u,id){adminWrite(u,function(d){d.jobs=(d.jobs||[]).filter(function(j){return j.id!==id;});return d;});}
-function deleteCustomer(u){
-  adminErr='';
-  return queue(function(){return db.doc('bookings/'+u).delete();})
-    .catch(function(){adminErr='That did not delete. Check your connection and try again.';renderAdmin();});
-}
-function buildAdminShell(){
-  var body=$('admBody'); body.textContent='';
-  var r=admRefs={stats:h('div'),err:h('div'),list:h('div',{class:'list'}),cust:h('div')};
-  var linkBox=h('div',{class:'notice',style:'margin-bottom:22px'},
-    h('b',null,'Customer link'),
-    h('p',{class:'meta'},'Give this link, or the QR handout, to customers. They see the same site you do without the Admin tab, which only you can see.'),
-    h('pre',null,SITE_URL));
-  linkBox.append(h('div',{class:'actions'},copyMsgBtn('Copy customer link',SITE_URL,linkBox,'primary'),copyMsgBtn('Copy direct booking link',SITE_URL+'#book',linkBox)));
-  var search=h('input',{type:'text',id:'admSearch',placeholder:'Search name, phone or address','aria-label':'Search bookings',autocomplete:'off'});
-  search.addEventListener('input',function(){adminSearch=search.value.trim().toLowerCase();renderAdmin();});
-  var sel=h('select',{id:'admFilter','aria-label':'Filter bookings'},
-    [['open','Needs action (new and confirmed)'],['all','All bookings'],['new','New'],['confirmed','Confirmed'],['done','Done'],['cancelled','Cancelled']].map(function(o){
-      var op=h('option',{value:o[0]},o[1]); if(o[0]===adminFilter)op.selected=true; return op;}));
-  sel.addEventListener('change',function(){adminFilter=sel.value;renderAdmin();});
-  var ADMIN_URL=SITE_URL+'#admin';
-  var adminBox=h('div',{class:'notice',style:'margin-bottom:22px'},
-    h('b',null,'Your private admin link'),
-    h('p',{class:'meta'},'Bookmark this on your phone to open this tab. It is not shown anywhere on the customer site. A customer who opens it lands on the home page and cannot see any bookings.'),
-    h('pre',null,ADMIN_URL));
-  adminBox.append(h('div',{class:'actions'},copyMsgBtn('Copy admin link',ADMIN_URL,adminBox,'primary')));
-  body.append(linkBox,adminBox,r.stats,r.err,h('div',{class:'toolbar'},search,sel),r.list,r.cust);
-}
-function matchesSearch(c){
-  if(!adminSearch)return true;
-  return [c.name,c.phone,c.email,c.address].join(' ').toLowerCase().indexOf(adminSearch)>=0;
-}
-function renderAdmin(){
-  if(!isAdmin)return;
-  if(!admRefs)buildAdminShell();
-  var r=admRefs;
-  r.err.textContent=''; if(adminErr)r.err.append(h('div',{class:'err',role:'alert'},adminErr));
-  if(!rows){r.list.textContent='Loading bookings...';return;}
-  var all=[];
-  rows.forEach(function(c){(c.jobs||[]).forEach(function(j){all.push({uid:c.uid,c:c,j:j});});});
-  var isOpen=function(x){return x.j.status==='new'||x.j.status==='confirmed';};
-  var est=function(x){return x.j.estimate!=null?x.j.estimate:jobEstimate(x.j);};
-  var sum=function(list){return list.reduce(function(t,x){return t+est(x);},0);};
-  var open=all.filter(isOpen), done=all.filter(function(x){return x.j.status==='done';});
-  var today=open.filter(function(x){return dayDiff(x.j.date)===0;});
-  var newCount=all.filter(function(x){return x.j.status==='new';}).length;
-  var active=rows.filter(function(c){return c.plan&&c.plan.status==='active';}).length;
-  var planReq=rows.filter(function(c){return c.plan&&c.plan.status==='requested';}).length;
-  r.stats.textContent=''; r.stats.className='stats';
-  [['Today',today.length],['New requests',newCount],['Open jobs value',money(sum(open))],['Done jobs value',money(sum(done))],['Active plans',active+(planReq?' (+'+planReq+' asking)':'')],['Customers',rows.length]].forEach(function(s){
-    r.stats.append(h('div',{class:'stat'},h('b',null,s[1]),h('span',null,s[0])));});
-  var shown=all.filter(function(x){
-    if(!matchesSearch(x.c))return false;
-    return adminFilter==='all'||(adminFilter==='open'?isOpen(x):x.j.status===adminFilter);
-  }).sort(function(a,b){return String(a.j.date).localeCompare(String(b.j.date))||a.j.created-b.j.created;});
-  r.list.textContent='';
-  if(!shown.length)r.list.append(h('div',{class:'empty'},all.length?'Nothing matches. Try another filter or search.':'No bookings yet. New requests appear here the moment a customer sends one.'));
-  GROUPS.forEach(function(g){
-    var items=shown.filter(function(x){return groupName(x.j.date)===g;});
-    if(!items.length)return;
-    r.list.append(h('h3',{class:'grp'},g+' ('+items.length+')'));
-    items.forEach(function(x){
-      var j=x.j,c=x.c,card,act=h('div',{class:'actions'});
-      if(j.status==='new')act.append(btn('Confirm','primary',x,'confirmed'));
-      if(j.status==='confirmed')act.append(btn('Mark done','primary',x,'done'));
-      if(isOpen(x)){
-        act.append(copyMsgBtn('Copy confirmation text',confirmText(c,j),function(){return card;}));
-        act.append(btn('Cancel','line',x,'cancelled'));
-      }
-      if(j.status==='cancelled'||j.status==='done'){act.append(btn('Reopen as new','line',x,'new'));act.append(confirmBtn('Delete',function(){deleteJob(x.uid,j.id);}));}
-      if(j.status==='done'&&!c.plan)act.append(copyMsgBtn('Copy plan invite',inviteText(c),function(){return card;},'primary'));
-      if(c.address)act.append(mapLink(c.address));
-      card=h('div',{class:'job'},
-        h('div',{class:'job-top'},h('b',null,prettyDate(j.date)+', '+j.window),pill(j.status)),
-        h('div',null,jobServices(j)+' · '+money(est(x))),
-        h('div',{class:'meta'},[c.name||'Unnamed',' · ',(c.phone||'no phone')+phoneTag(c.phone),c.email?' · '+c.email:'',' · ',c.address||'no address']),
-        j.notes?h('div',{class:'meta'},'Notes: '+j.notes):null,
-        act);
-      r.list.append(card);
-    });
-  });
-  var custs=rows.filter(matchesSearch).sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''));});
-  r.cust.textContent='';
-  if(custs.length){
-    r.cust.append(h('h2',{style:'font-size:1.4rem;margin:36px 0 8px'},'Customers'));
-    r.cust.append(h('p',{class:'hint',style:'margin:0 0 14px'},'Plan payments are taken by Stripe, not this page. Activate a plan here once you see the first payment come through.'));
-    var cl=h('div',{class:'list'});
-    custs.forEach(function(c){
-      var jobs=c.jobs||[], nDone=jobs.filter(function(j){return j.status==='done';}).length, card;
-      var a=h('div',{class:'actions'});
-      if(c.plan){
-        if(c.plan.status!=='active')a.append(planBtn('Activate','primary',c.uid,'active'));
-        if(c.plan.status==='active')a.append(planBtn('Pause','line',c.uid,'paused'));
-        a.append(planBtn('End plan','line',c.uid,null));
-      }else if(nDone)a.append(copyMsgBtn('Copy plan invite',inviteText(c),function(){return card;},'primary'));
-      if(c.address)a.append(mapLink(c.address));
-      a.append(confirmBtn('Delete customer',function(){deleteCustomer(c.uid);}));
-      card=h('div',{class:'job'},
-        h('div',{class:'job-top'},h('b',null,c.name||'Unnamed'),c.plan?pill(c.plan.status):h('span',{class:'hint'},nDone?'Eligible for plan':'Not yet eligible')),
-        h('div',{class:'meta'},[(c.phone||'no phone')+phoneTag(c.phone),c.email?' · '+c.email:'',' · ',c.address||'no address']),
-        h('div',{class:'meta'},jobs.length+' booking'+(jobs.length===1?'':'s')+', '+nDone+' done'),
-        a);
-      cl.append(card);
-    });
-    r.cust.append(cl);
-  }
-}
-function normPhone(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('61')===0&&d.length===11)d='0'+d.slice(2);return d;}
-function phoneKind(p){var d=normPhone(p);if(/^04\d{8}$/.test(d))return 'mobile';if(/^0[2378]\d{8}$/.test(d))return 'landline';return null;}
-function phoneTag(p){var k=phoneKind(p);return k?' ('+k+' format ok)':' (check this number)';}
-function inviteText(c){
-  var first=(c.name||'there').split(' ')[0];
-  return 'Hi '+first+', thanks for choosing Brothers Grass-Cutters. You can now join our maintenance plan: '+PLAN_PRICE+' a month to keep your front and back yards sharp. Reply to this message and we will set it up. It is billed automatically each month and you can cancel any time. '+PHONE;
-}
-function inviteBtn(c,getCard){
-  var b=h('button',{type:'button',class:'btn small primary'},'Copy plan invite');
-  b.addEventListener('click',function(){
-    var t=inviteText(c);
-    function show(){
-      var card=getCard(); if(!card)return;
-      var old=card.querySelector('.invite-fallback'); if(old)old.remove();
-      var pre=h('pre',{class:'invite-fallback',style:'white-space:pre-wrap;margin:0;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px'},t);
-      card.append(pre);
-      var r=document.createRange(); r.selectNodeContents(pre); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
-      b.textContent='Select and copy the text below';
-    }
-    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied, paste it into a text or email';},show);}catch(e){show();}
-  });
-  return b;
-}
-function btn(label,kind,x,status){
-  return h('button',{type:'button',class:'btn small '+(kind==='primary'?'primary':'line'),onclick:function(){setJobStatus(x.uid,x.j.id,status);}},label);
-}
-function planBtn(label,kind,u,status){
-  return h('button',{type:'button',class:'btn small '+(kind==='primary'?'primary':'line'),onclick:function(){setPlan(u,status);}},label);
-}
-function adminWrite(u,mutator){
-  adminErr='';
-  return queue(function(){
-    var ref=db.doc('bookings/'+u);
-    return ref.get().then(function(s){
-      if(!s.exists)return;
-      var next=mutator(Object.assign({},s.data()));
-      next.updated=Date.now();
-      return ref.set(next);
-    });
-  }).catch(function(){adminErr='That change did not save. Check your connection and try again.';renderAdmin();});
-}
-function setJobStatus(u,id,status){
-  adminWrite(u,function(d){d.jobs=(d.jobs||[]).map(function(j){return j.id===id?Object.assign({},j,{status:status}):j;});return d;});
-}
-function setPlan(u,status){
-  adminWrite(u,function(d){if(status)d.plan={status:status,at:Date.now()};else delete d.plan;return d;});
-}
-
-/* ---------- start ---------- */
-route();updateEstimate();renderAccount();
-Promise.all([cap('user'),cap('db')]).then(function(r){
-  var user=r[0]; db=r[1];
-  if(!user)return null;
-  return Promise.all([user.id(),user.canEdit(),user.isOwner()]).then(function(v){
-    uid=v[0]; isAdmin=!!(v[1]||v[2]);
-  });
-}).then(function(){
-  route();renderAccount();
-  if(!db)return;
-  if(uid){
-    db.doc('bookings/'+uid).onSnapshot(function(s){
-      myDoc=s.exists?s.data():null; renderAccount();
-      if(myDoc&&!$('fName').value){
-        $('fName').value=myDoc.name||'';$('fPhone').value=myDoc.phone||'';
-        $('fEmail').value=myDoc.email||'';$('fAddress').value=myDoc.address||'';
-      }
-    },function(){});
-  }
-  if(isAdmin){
-    var t=setTimeout(function(){if(!rows){if(!admRefs)buildAdminShell();admRefs.list.textContent='Bookings are taking a while to load. Check your connection.';}},10000);
-    db.collection('bookings').onSnapshot(function(snap){
-      clearTimeout(t);
-      rows=snap.docs.map(function(d){return Object.assign({uid:d.id},d.data());});
-      renderAdmin();
-    },function(){clearTimeout(t);rows=[];adminErr='Bookings could not be loaded right now.';renderAdmin();});
-    renderAdmin();
-  }
+$('planForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var err=$('planErr'); err.textContent='';
+  var c={name:$('pName').value.trim(),phone:$('pPhone').value.trim(),email:$('pEmail').value.trim(),address:$('pAddress').value.trim(),last:$('pLast').value.trim()};
+  if(!c.name)return err.textContent='Please enter your name.';
+  if(!phoneOk(c.phone))return err.textContent='Enter an Australian phone number, like 0478 119 382.';
+  if(c.email&&!/^\S+@\S+\.\S+$/.test(c.email))return err.textContent='That email does not look right. Fix it or leave it blank.';
+  if(c.address.length<8)return err.textContent='Please enter the full address with street, suburb and postcode.';
+  $('pMap').value=mapUrl(c.address);
+  var summary=['Monthly plan request, Brothers Grass-Cutters','Name: '+c.name,'Phone: '+c.phone,c.email?'Email: '+c.email:null,'Address: '+c.address,c.last?'Last cut: '+c.last:null].filter(Boolean).join('\n');
+  var btn=$('planBtn'); btn.disabled=true; btn.textContent='Sending...';
+  post($('planForm')).then(function(){
+    notice('planNotice',false,'Plan request received','Thanks '+c.name.split(' ')[0]+'. We will check your booking history and text you '+c.phone+' with the payment link.');
+    $('planForm').reset();
+  }).catch(function(){fallback('planNotice',summary);})
+  .then(function(){btn.disabled=false;btn.textContent='Request the plan';});
 });
-})();
-</script>
 
+route(); updateEstimate();
+})();
+
+</script>
 </body>
 </html>
