@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Brothers Grass-Cutters</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: bright green top band with mowing stripes carries nav + hero; light content sections below; booking, account and admin are views swapped by hash. */
+:root{
+  --bg:#EEF1EA; --surface:#FAFBF8; --fg:#17231B; --muted:#55615A; --line:#D7DDCE;
+  --accent:#1F7A3E; --accent-fg:#FFFFFF; --accent-soft:#DCEADF;
+  --cta:#1F7A3E; --cta-fg:#FFFFFF; --hero-accent:#EDBF3A;
+  --hero:#1B5F35; --hero-2:#1F693B; --hero-fg:#F7FAF6; --hero-muted:#D3E5D8;
+  --ink:#121A15; --ink-fg:#EAF1EC; color-scheme:light; --pop:#F5B800; --pop-fg:#16211A;
+  --st-new:#9A6A00; --st-new-bg:#FBF0D3; --st-ok:#1E7A45; --st-ok-bg:#E1F1E7;
+  --st-done:#41566B; --st-done-bg:#E3EAF1; --st-bad:#A62A22; --st-bad-bg:#F8E1DE;
+  --font-display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-body:'DM Sans','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;margin:0}
+h1,h2,h3{font-family:var(--font-display);line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1040px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);color:var(--hero-fg);
+  background:repeating-linear-gradient(100deg,var(--hero) 0 56px,var(--hero-2) 56px 112px)}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding-block:16px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-family:var(--font-display);font-weight:800;font-size:1.2rem;letter-spacing:.01em;text-decoration:none}
+.brand .wm span{color:var(--hero-accent)}
+.logo{width:40px;height:40px;flex:none;display:block}
+.tabs{display:flex;flex-wrap:wrap;gap:4px}
+.tabs a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:500;font-size:.95rem;color:var(--hero-muted)}
+.tabs a:hover{color:var(--hero-fg)}
+.tabs a[aria-current="page"]{background:rgba(255,255,255,.14);color:var(--hero-fg)}
+.hero{padding-block:44px 64px;max-width:660px}
+.eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--hero-accent);margin-bottom:14px}
+.hero h1{font-size:clamp(2.2rem,6.5vw,3.7rem);font-weight:800}
+.hero p.lead{margin-top:16px;font-size:1.1rem;color:var(--hero-muted);max-width:52ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:10px;border:1.5px solid transparent;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;min-height:46px}
+.btn.primary{background:var(--cta);color:var(--cta-fg)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;border-color:currentColor}
+.btn.small{padding:7px 14px;min-height:36px;font-size:.9rem;border-radius:8px}
+.btn.line{background:var(--surface);border-color:var(--line);color:var(--fg)}
+.btn.line:hover{border-color:var(--accent)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top :focus-visible{outline-color:var(--hero-accent)}
+.top .btn.primary{background:var(--hero-accent);color:#0B2A18}
+main{padding-block:44px 28px;display:flex;flex-direction:column;gap:56px}
+.sec-head{display:flex;flex-direction:column;gap:8px;margin-bottom:22px;max-width:60ch}
+.sec-head h2{font-size:clamp(1.55rem,4vw,2.1rem)}
+.sec-head p{color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font-size:1.25rem}
+.card .price{font-family:var(--font-display);font-weight:800;font-size:1.9rem;color:var(--accent)}
+.card .price small{font-family:var(--font-body);font-size:.85rem;font-weight:500;color:var(--muted)}
+.card p{color:var(--muted)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:420px}
+th,td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+th{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.num{font-variant-numeric:tabular-nums;font-weight:700}
+.plan{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;padding:28px}
+.plan h2{font-size:clamp(1.5rem,4vw,2rem)}
+.plan .big{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--accent);line-height:1}
+.plan ul,.points{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.plan li::before,.points li::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--accent);margin-right:.7em}
+.points{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px 28px}
+.points li{display:block}
+.points b{display:block;font-family:var(--font-display);font-size:1.1rem;margin-bottom:2px}
+.points span{color:var(--muted)}
+.view-title{font-size:clamp(1.7rem,4.5vw,2.4rem);margin-bottom:6px}
+.form{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.form .full{grid-column:1/-1}
+@media (max-width:640px){.form{grid-template-columns:1fr}.plan{grid-template-columns:1fr;padding:22px}}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.92rem}
+label .opt{font-weight:400;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],input[type=date],select,textarea{font:inherit;color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;min-height:46px;width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+.check{flex-direction:row;align-items:center;gap:12px;font-weight:500;background:var(--surface);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.hint{font-weight:400;color:var(--muted);font-size:.88rem}
+.estimate{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;background:var(--accent-soft);border-radius:12px;padding:16px 18px}
+.estimate .amt{font-family:var(--font-display);font-weight:800;font-size:2rem;color:var(--accent)}
+.err{color:var(--st-bad);font-weight:500;min-height:1.4em}
+.notice{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.notice.warn{border-left-color:var(--st-new)}
+.notice pre{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit;font-size:.92rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+.list{display:flex;flex-direction:column;gap:12px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:grid;gap:10px;min-width:0}
+.job-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 14px;align-items:baseline}
+.job-top b{font-family:var(--font-display);font-size:1.1rem}
+.meta{color:var(--muted);font-size:.93rem;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
+.pill.new{background:var(--st-new-bg);color:var(--st-new)}
+.pill.confirmed,.pill.active{background:var(--st-ok-bg);color:var(--st-ok)}
+.pill.done,.pill.paused{background:var(--st-done-bg);color:var(--st-done)}
+.pill.cancelled{background:var(--st-bad-bg);color:var(--st-bad)}
+.pill.requested{background:var(--st-new-bg);color:var(--st-new)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:22px}
+.stat{border-top:3px solid var(--accent);background:var(--surface);padding:12px 14px;border-radius:6px}
+.stat b{display:block;font-family:var(--font-display);font-size:1.8rem;font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.85rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+.toolbar select{width:auto;min-width:170px}
+.empty{padding:28px;border:1.5px dashed var(--line);border-radius:12px;color:var(--muted);text-align:center}
+footer{border-top:1px solid var(--line);margin-top:20px;padding-block:28px 40px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+footer b{color:var(--fg)}
+.sr{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:no-preference){.btn,.tabs a{transition:filter .15s,background .15s,border-color .15s}}
+
+/* ---- redesign: bolder hero, quick quote, bands ---- */
+.kicker{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px 48px;align-items:center;padding-block:36px 52px;max-width:none}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding-block:28px 44px}}
+.hero h1{font-size:clamp(2.5rem,7vw,4.4rem);letter-spacing:-.01em}
+.hl{background:linear-gradient(transparent 64%,var(--pop) 64% 90%,transparent 90%);padding-inline:.08em}
+.trust{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px;color:var(--hero-muted);font-weight:500}
+.trust li::before{content:"\2713";color:var(--hero-accent);font-weight:800;margin-right:8px}
+.quote{background:var(--surface);color:var(--fg);border-radius:20px;padding:24px;display:grid;gap:14px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.quote .kicker{color:var(--accent)}
+.quote .hint{margin-top:-6px}
+.quote-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;background:var(--accent-soft);border-radius:12px;padding:12px 16px}
+.quote-total b{font-family:var(--font-display);font-size:2.2rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.quote .btn{width:100%}
+.quote .btn.primary{background:var(--cta);color:var(--cta-fg)}
+.edge{display:block;width:100%;height:30px;fill:var(--bg);margin-bottom:-1px}
+.card{position:relative;overflow:hidden;padding-top:32px}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:10px;background:repeating-linear-gradient(100deg,#5DB26A 0 22px,#4C9E5A 22px 44px)}
+.card .price{font-size:2.4rem}
+.sizes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.size{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:8px;min-width:0}
+.size h3{font-size:1.3rem}
+.size .amt{font-family:var(--font-display);font-weight:800;font-size:2.6rem;color:var(--accent);line-height:1}
+.size .amt small{font-family:var(--font-body);font-size:.85rem;font-weight:500;color:var(--muted)}
+.size .bar{height:10px;border-radius:99px;background:var(--accent-soft);overflow:hidden}
+.size .bar i{display:block;height:100%;width:var(--w);background:var(--accent);border-radius:99px}
+.band{background:var(--band-bg);box-shadow:0 0 0 100vmax var(--band-bg);clip-path:inset(0 -100vmax);padding-block:48px}
+.band.dark{--band-bg:var(--ink);color:var(--ink-fg)}
+.band.dark .sec-head p{color:#B4C2B9}
+.band.dark .kicker{color:var(--pop)}
+.band.pop{--band-bg:var(--pop);color:var(--pop-fg)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
+.step{display:grid;gap:8px;align-content:start}
+.step .n{font-family:var(--font-display);font-weight:800;font-size:3.2rem;line-height:1;color:var(--pop)}
+.step h3{font-size:1.25rem}
+.step p{color:#B4C2B9}
+.plan{background:linear-gradient(135deg,var(--hero),var(--hero-2));color:var(--hero-fg);border:0;border-radius:20px;padding:34px}
+.plan .kicker{color:var(--hero-accent)}
+.plan .big{color:var(--hero-accent);font-size:3.2rem}
+.plan .hint{color:var(--hero-muted)}
+.plan li::before{background:var(--hero-accent)}
+.plan .btn.primary{background:var(--hero-accent);color:#0B2A18}
+.cta-band{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px}
+.cta-band h2{font-size:clamp(1.7rem,4.5vw,2.6rem);max-width:20ch}
+.cta-band p{margin-top:8px;font-weight:500}
+.band.pop .btn.primary{background:var(--pop-fg);color:#fff}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy>*{animation:rise .6s ease both}
+  .hero-copy>*:nth-child(2){animation-delay:.06s}
+  .hero-copy>*:nth-child(3){animation-delay:.12s}
+  .hero-copy>*:nth-child(4){animation-delay:.18s}
+  .hero-copy>*:nth-child(5){animation-delay:.24s}
+  .quote{animation:rise .7s .2s ease both}
+  .card{transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(0,0,0,.14)}
+}
+
+/* ---- brighter palette ---- */
+.quote .plan-h{font-size:1.5rem}
+.quote .big{font-family:var(--font-display);font-weight:800;font-size:3rem;line-height:1;color:var(--accent)}
+.quote ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.quote li::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;background:var(--accent);margin-right:.7em}
+.band.soft{--band-bg:#EBE3C3;color:var(--fg)}
+.band.soft .kicker{color:var(--accent)}
+.band.soft .sec-head p,.band.soft .step p{color:var(--muted)}
+.step .n{width:54px;height:54px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.6rem}
+.band.green{--band-bg:var(--hero);color:var(--hero-fg)}
+.band.green .btn.primary{background:var(--pop);color:var(--pop-fg)}
+.cards .card:nth-child(2)::before{background:repeating-linear-gradient(100deg,#DDB23C 0 22px,#D2A630 22px 44px)}
+.cards .card:nth-child(3)::before{background:repeating-linear-gradient(100deg,#7BA2C4 0 22px,#6C95B9 22px 44px)}
+.sizes .size:nth-child(1){background:#D9E8DC;border-color:transparent}
+.sizes .size:nth-child(2){background:#EBE3C3;border-color:transparent}
+.sizes .size:nth-child(3){background:#D9E3EC;border-color:transparent}
+.size .bar{background:rgba(255,255,255,.6)}
+.tabs a[aria-current="page"]{background:rgba(255,255,255,.2)}
+
+.grp{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:var(--font-body);font-weight:700;margin:14px 0 -2px}
+.toolbar input[type=text]{flex:1 1 220px;min-width:0}
+.copy-fallback{white-space:pre-wrap;word-break:break-word;margin:0;font:inherit;font-size:.92rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px}
+.notice>pre{white-space:pre-wrap;word-break:break-all}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <pattern id="mow" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="skewX(-28)"><rect width="24" height="48" fill="#5DB26A"/><rect x="24" width="24" height="48" fill="#4C9E5A"/></pattern>
+  <symbol id="logoMark" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#F5B800"/><path d="M13 31C12 25 14 19 19 15C20 21 19 27 17 31Z" fill="#1E7A45"/><path d="M22 31C21 22 23 14 30 8C31 16 30 25 27 31Z" fill="#1E7A45"/><path d="M9 32H33" stroke="#12263F" stroke-width="3" stroke-linecap="round"/></symbol>
+</defs></svg>
+<div class="top">
+  <div class="wrap">
+    <nav aria-label="Main">
+      <a class="brand" href="#home" aria-label="Brothers Grass-Cutters, home"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><use href="#logoMark"/></svg><span class="wm">Brothers <span>Grass-Cutters</span></span></a>
+      <div class="tabs">
+        <a href="#home" data-tab="home">Services</a>
+        <a href="#book" data-tab="book">Book a cut</a>
+        <a href="#account" data-tab="account">My bookings</a>
+        <a href="#admin" data-tab="admin" id="adminTab" hidden>Admin</a>
+      </div>
+    </nav>
+    <div class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Truganina &middot; All of Melbourne</div>
+        <h1>Your lawn, <span class="hl">sorted.</span> Every edge, every stripe.</h1>
+        <p class="lead">Brothers Grass-Cutters mow front and back yards across Melbourne. Tell us the size, pick a day, and pay after the job is done.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="#book">Book a cut</a>
+          <a class="btn ghost" href="#account">Manage my bookings</a>
+        </div>
+        <ul class="trust"><li>Pay after the job</li><li>Price confirmed first</li><li>Based in Truganina</li></ul>
+      </div>
+      <div class="quote" role="group" aria-labelledby="qT">
+        <div class="kicker" id="qT">Maintenance plan &middot; returning customers</div>
+        <h2 class="plan-h">A fresh cut every month. No rebooking.</h2>
+        <div><span class="big">$49.99</span> <span class="hint">every month</span></div>
+        <ul>
+          <li>Front and back yard maintained</li>
+          <li>Open to customers we have already served</li>
+          <li>Billed automatically each month</li>
+          <li>Cancel any time</li>
+        </ul>
+        <a class="btn primary" href="#account">Check my eligibility</a>
+      </div>
+    </div>
+  </div>
+  <svg class="edge" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 L0 34 L12 6 L24 34 L36 14 L48 34 L60 22 L72 34 L84 10 L96 34 L108 18 L120 34 L132 6 L144 34 L156 14 L168 34 L180 22 L192 34 L204 10 L216 34 L228 18 L240 34 L252 6 L264 34 L276 14 L288 34 L300 22 L312 34 L324 10 L336 34 L348 18 L360 34 L372 6 L384 34 L396 14 L408 34 L420 22 L432 34 L444 10 L456 34 L468 18 L480 34 L492 6 L504 34 L516 14 L528 34 L540 22 L552 34 L564 10 L576 34 L588 18 L600 34 L612 6 L624 34 L636 14 L648 34 L660 22 L672 34 L684 10 L696 34 L708 18 L720 34 L732 6 L744 34 L756 14 L768 34 L780 22 L792 34 L804 10 L816 34 L828 18 L840 34 L852 6 L864 34 L876 14 L888 34 L900 22 L912 34 L924 10 L936 34 L948 18 L960 34 L972 6 L984 34 L996 14 L1008 34 L1020 22 L1032 34 L1044 10 L1056 34 L1068 18 L1080 34 L1092 6 L1104 34 L1116 14 L1128 34 L1140 22 L1152 34 L1164 10 L1176 34 L1188 18 L1200 34 L1200 40 Z"/></svg>
+</div>
+
+<div class="wrap">
+<main>
+
+<!-- HOME -->
+<section data-view="home" aria-labelledby="svcH">
+  <div class="sec-head">
+    <div class="kicker">What we do</div>
+    <h2 id="svcH">Simple jobs. Straight prices.</h2>
+    <p>Front and back yards are priced separately, by size. We confirm the final price before we start.</p>
+  </div>
+  <div class="cards">
+    <article class="card">
+      <h3>Front yard mow</h3>
+      <div class="price">$50&ndash;$100 <small>per yard</small></div>
+      <p>The first thing everyone sees. A clean cut at the front lifts the whole street view.</p>
+    </article>
+    <article class="card">
+      <h3>Back yard mow</h3>
+      <div class="price">$50&ndash;$100 <small>per yard</small></div>
+      <p>Where the weekend happens. Get it cut and get your Saturday back.</p>
+    </article>
+    <article class="card">
+      <h3>Weed pulling</h3>
+      <div class="price">$25 <small>add-on</small></div>
+      <p>Pulled by hand along beds, paths and fence lines. A small job that changes how the whole yard looks.</p>
+    </article>
+  </div>
+</section>
+
+<section data-view="home" class="band soft" aria-labelledby="howH">
+  <div class="sec-head">
+    <div class="kicker">How it works</div>
+    <h2 id="howH">Three steps to a cut lawn</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Tell us about your yard</h3><p>Choose front, back or both, pick a size for each, and tell us the day you would like.</p></div>
+    <div class="step"><div class="n">2</div><h3>We confirm</h3><p>We call or text to lock in the day and the final price before we start.</p></div>
+    <div class="step"><div class="n">3</div><h3>We mow, you pay</h3><p>Pay after the job is done. Nothing to pay upfront.</p></div>
+  </div>
+</section>
+
+<section data-view="home" aria-labelledby="sizeH">
+  <div class="sec-head">
+    <div class="kicker">Pricing</div>
+    <h2 id="sizeH">What size is your yard?</h2>
+    <p>Pick the closest size for each yard when you book. Sizes are a guide, and we check on arrival.</p>
+  </div>
+  <div class="sizes">
+    <div class="size"><h3>Small</h3><div class="amt">$50 <small>per yard</small></div><div class="bar"><i style="--w:33%"></i></div><p class="hint">Up to about 100 m&sup2;</p></div>
+    <div class="size"><h3>Medium</h3><div class="amt">$75 <small>per yard</small></div><div class="bar"><i style="--w:66%"></i></div><p class="hint">About 100 to 250 m&sup2;</p></div>
+    <div class="size"><h3>Large</h3><div class="amt">$100 <small>per yard</small></div><div class="bar"><i style="--w:100%"></i></div><p class="hint">250 m&sup2; and over</p></div>
+  </div>
+</section>
+
+<section data-view="home" class="band green" aria-labelledby="ctaH">
+  <div class="cta-band">
+    <div>
+      <h2 id="ctaH">Ready for a lawn you are proud of?</h2>
+      <p>Book online in a minute, or call or text <span class="phone-text">0478 119 382</span>.</p>
+    </div>
+    <a class="btn primary" href="#book">Book a cut</a>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section data-view="book" hidden aria-labelledby="bookH">
+  <div class="sec-head">
+    <h1 class="view-title" id="bookH">Book a cut</h1>
+    <p>Fill this in and we will contact you to confirm the day. Phone number is required, email is optional.</p>
+  </div>
+  <div id="bookNotice"></div>
+  <form class="form" id="bookForm" novalidate>
+    <label>Your name
+      <input type="text" id="fName" autocomplete="name" required>
+    </label>
+    <label>Phone number
+      <input type="tel" id="fPhone" autocomplete="tel" inputmode="tel" placeholder="04xx xxx xxx" required>
+    </label>
+    <label class="full">Email <span class="opt">(optional)</span>
+      <input type="email" id="fEmail" autocomplete="email">
+    </label>
+    <label class="full">Address <span class="opt">(street, suburb and postcode)</span>
+      <input type="text" id="fAddress" autocomplete="street-address" placeholder="12 Example St, Truganina VIC 3029" required>
+    </label>
+    <label>Front yard size
+      <select id="fFront">
+        <option value="">No front yard mow</option>
+        <option value="small">Small, $50</option>
+        <option value="medium">Medium, $75</option>
+        <option value="large">Large, $100</option>
+      </select>
+    </label>
+    <label>Back yard size
+      <select id="fBack">
+        <option value="">No back yard mow</option>
+        <option value="small">Small, $50</option>
+        <option value="medium">Medium, $75</option>
+        <option value="large">Large, $100</option>
+      </select>
+    </label>
+    <label class="check full" for="fWeeds"><input type="checkbox" id="fWeeds"> Add weed pulling for $25</label>
+    <label>Preferred day
+      <input type="date" id="fDate" required>
+    </label>
+    <label>Preferred time
+      <select id="fWindow">
+        <option value="Any time">Any time</option>
+        <option value="Morning">Morning</option>
+        <option value="Afternoon">Afternoon</option>
+      </select>
+    </label>
+    <label class="full">Anything we should know <span class="opt">(optional)</span>
+      <textarea id="fNotes" placeholder="Gate code, dogs in the yard, long grass..."></textarea>
+    </label>
+    <div class="estimate full" aria-live="polite">
+      <div><div class="hint">Estimated total</div><div class="amt" id="estAmt">$0</div></div>
+      <div class="hint" style="max-width:34ch">An estimate only. We confirm the final price before we start, and you pay after the job.</div>
+    </div>
+    <div class="full err" id="formErr" role="alert"></div>
+    <div class="full"><button type="submit" class="btn primary" id="submitBtn">Send booking request</button></div>
+  </form>
+</section>
+
+<!-- ACCOUNT -->
+<section data-view="account" hidden aria-labelledby="accH">
+  <div class="sec-head">
+    <h1 class="view-title" id="accH">My bookings</h1>
+    <p id="accSub">Your requests and your maintenance plan.</p>
+  </div>
+  <div id="accBody"></div>
+</section>
+
+<!-- ADMIN -->
+<section data-view="admin" hidden aria-labelledby="admH">
+  <div class="sec-head">
+    <h1 class="view-title" id="admH">Bookings admin</h1>
+    <p>Every request from every customer. Only people with edit access to this page can see this tab.</p>
+  </div>
+  <div id="admBody"></div>
+</section>
+
+</main>
+
+<footer>
+  <div style="display:flex;gap:12px;align-items:center"><svg class="logo" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true" style="width:44px;height:44px"><use href="#logoMark"/></svg><div><b>Brothers Grass-Cutters</b><br>Based in Truganina, servicing all of Melbourne</div></div>
+  <div>Call or text <b class="phone-text">0478 119 382</b><br>Pay after the job</div>
+</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var PRICES={small:50,medium:75,large:100}, SIZE_LABEL={small:'Small',medium:'Medium',large:'Large'};
+var WEED=25, PLAN_PRICE='$49.99', PHONE='0478 119 382';
+/* Paste the two Stripe links here (both must start with https://). Leave empty until they exist. */
+var PLAN_PAY_URL='';     /* Stripe Payment Link for the $49.99 monthly plan */
+var PLAN_MANAGE_URL='';  /* Stripe customer portal link where customers cancel or update their card */
+function okUrl(u){return typeof u==='string'&&/^https:\/\//.test(u);}
+var VIEWS=['home','book','account','admin'];
+var db=null, uid=null, isAdmin=false;
+var myDoc=null, rows=null, adminFilter='open', adminErr='', accErr='';
+var writeChain=Promise.resolve();
+
+function $(id){return document.getElementById(id);}
+function h(tag,props){
+  var el=document.createElement(tag), kids=Array.prototype.slice.call(arguments,2), k;
+  props=props||{};
+  for(k in props){var v=props[k];
+    if(k==='class')el.className=v;
+    else if(k.indexOf('on')===0)el.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)el.setAttribute(k,v===true?'':v);}
+  (function add(list){list.forEach(function(c){
+    if(Array.isArray(c))return add(c);
+    if(c==null||c===false)return;
+    el.append(c.nodeType?c:document.createTextNode(String(c)));});})(kids);
+  return el;
+}
+function money(n){return '$'+(n%1===0?n:n.toFixed(2));}
+function prettyDate(iso){
+  var d=new Date(iso+'T00:00:00');
+  return isNaN(d)?iso:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});
+}
+function cap(name){
+  try{return window.claude&&window.claude.use?Promise.resolve(window.claude.use(name)).catch(function(){return null;}):Promise.resolve(null);}
+  catch(e){return Promise.resolve(null);}
+}
+function queue(fn){writeChain=writeChain.then(fn,fn);return writeChain;}
+
+/* ---------- routing ---------- */
+function route(){
+  var v=(location.hash||'').slice(1)||'home';
+  if(VIEWS.indexOf(v)<0||(v==='admin'&&!isAdmin))v='home';
+  document.querySelectorAll('[data-view]').forEach(function(s){s.hidden=s.getAttribute('data-view')!==v;});
+  $('hero').hidden=v!=='home';
+  document.querySelectorAll('[data-tab]').forEach(function(a){
+    if(a.getAttribute('data-tab')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+  $('adminTab').hidden=!(isAdmin&&v==='admin');
+}
+window.addEventListener('hashchange',function(){route();window.scrollTo(0,0);});
+
+/* ---------- helpers on data ---------- */
+function jobEstimate(j){
+  var t=0; if(j.front)t+=PRICES[j.front]||0; if(j.back)t+=PRICES[j.back]||0; if(j.weeds)t+=WEED; return t;
+}
+function jobServices(j){
+  var s=[]; if(j.front)s.push('Front yard ('+SIZE_LABEL[j.front]+')'); if(j.back)s.push('Back yard ('+SIZE_LABEL[j.back]+')'); if(j.weeds)s.push('Weed pulling');
+  return s.join(', ')||'No services listed';
+}
+function eligibleForPlan(doc){
+  return !!(doc&&doc.jobs&&doc.jobs.some(function(j){return j.status==='done';}));
+}
+function pill(status){return h('span',{class:'pill '+status},status==='new'?'New':status.charAt(0).toUpperCase()+status.slice(1));}
+
+/* ---------- booking form ---------- */
+function updateEstimate(){
+  var t=0, f=$('fFront').value, b=$('fBack').value;
+  if(f)t+=PRICES[f]; if(b)t+=PRICES[b]; if($('fWeeds').checked)t+=WEED;
+  $('estAmt').textContent=money(t);
+}
+['fFront','fBack','fWeeds'].forEach(function(id){$(id).addEventListener('change',updateEstimate);});
+(function setMinDate(){
+  var d=new Date(Date.now()+86400000), p=function(n){return String(n).padStart(2,'0');};
+  $('fDate').min=d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+})();
+
+function summaryText(c,j){
+  return ['Booking request, Brothers Grass-Cutters',
+    'Name: '+c.name,'Phone: '+c.phone,c.email?'Email: '+c.email:null,'Address: '+c.address,
+    'Services: '+jobServices(j),'Preferred: '+prettyDate(j.date)+', '+j.window,
+    j.notes?'Notes: '+j.notes:null,'Estimate: '+money(jobEstimate(j))].filter(Boolean).join('\n');
+}
+function showNotice(kind,title,body,extra){
+  var box=$('bookNotice'); box.textContent='';
+  box.append(h('div',{class:'notice'+(kind==='warn'?' warn':''),style:'margin-bottom:22px',role:'status'},
+    h('b',null,title),h('p',null,body),extra));
+  box.scrollIntoView({block:'nearest'});
+}
+function copyButton(text,pre){
+  var btn=h('button',{type:'button',class:'btn line small'},'Copy details');
+  btn.addEventListener('click',function(){
+    function fallback(){var r=document.createRange();r.selectNodeContents(pre);var s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Selected, now copy';}
+    try{navigator.clipboard.writeText(text).then(function(){btn.textContent='Copied';},fallback);}catch(e){fallback();}
+  });
+  return btn;
+}
+function showFallback(reason,c,j){
+  var text=summaryText(c,j), pre=h('pre',null,text);
+  var why=reason==='guest'
+    ?'Saving bookings online needs you to be signed in to Claude when you open this page, and that is not the case here.'
+    :'We could not save this booking online from here.';
+  showNotice('warn','Your request has not been sent yet',
+    why+' Please text or call '+PHONE+' with the details below and we will lock in your day.',
+    [pre,h('div',{class:'actions'},copyButton(text,pre))]);
+}
+
+$('bookForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var err=$('formErr'); err.textContent='';
+  var c={name:$('fName').value.trim(),phone:$('fPhone').value.trim(),email:$('fEmail').value.trim(),address:$('fAddress').value.trim()};
+  var j={id:'j'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:Date.now(),
+    front:$('fFront').value||null,back:$('fBack').value||null,weeds:$('fWeeds').checked,
+    date:$('fDate').value,window:$('fWindow').value,notes:$('fNotes').value.trim(),status:'new'};
+  j.estimate=jobEstimate(j);
+  if(!c.name)return err.textContent='Please enter your name.';
+  if(!phoneKind(c.phone))return err.textContent='Enter an Australian phone number, like 0478 119 382.';
+  if(c.email&&!/^\S+@\S+\.\S+$/.test(c.email))return err.textContent='That email does not look right. Fix it or leave it blank.';
+  if(c.address.length<8)return err.textContent='Please enter the full address with street, suburb and postcode so we can find the yard.';
+  if(!j.front&&!j.back)return err.textContent='Choose a front yard, a back yard, or both.';
+  if(!j.date)return err.textContent='Pick the day you would like us to come.';
+  if(!(db&&uid))return showFallback('guest',c,j);
+  var btn=$('submitBtn'); btn.disabled=true; btn.textContent='Sending...';
+  queue(function(){
+    var ref=db.doc('bookings/'+uid);
+    return ref.get().then(function(s){
+      var cur=s.exists?s.data():{};
+      var jobs=(cur.jobs||[]).concat([j]);
+      var next=Object.assign({},cur,{name:c.name,phone:c.phone,email:c.email,address:c.address,jobs:jobs,updated:Date.now()});
+      return ref.set(next);
+    });
+  }).then(function(){
+    showNotice('ok','Request received',
+      'Thanks '+c.name.split(' ')[0]+'. We will contact you on '+c.phone+' to confirm your day. You can follow it under My bookings.',
+      h('div',{class:'actions'},h('a',{class:'btn primary small',href:'#account'},'See my bookings')));
+    $('bookForm').reset(); updateEstimate();
+  }).catch(function(){showFallback('failed',c,j);})
+  .then(function(){btn.disabled=false;btn.textContent='Send booking request';});
+});
+
+/* ---------- my bookings ---------- */
+function renderAccount(){
+  var body=$('accBody'); body.textContent='';
+  if(!uid||!db){
+    body.append(h('div',{class:'notice warn'},
+      h('b',null,'Sign in to see your bookings'),
+      h('p',null,'Bookings are tied to your Claude sign-in. Open this page while signed in to save and track bookings here.'),
+      h('p',{class:'meta'},'You can always book by call or text on '+PHONE+'.'),
+      h('div',{class:'actions'},h('a',{class:'btn primary small',href:'#book'},'Book a cut'))));
+    return;
+  }
+  var jobs=(myDoc&&myDoc.jobs)||[];
+  var wrap=h('div',{class:'list'});
+  if(accErr)wrap.append(h('div',{class:'err',role:'alert'},accErr));
+  var planBox=h('div',{class:'notice'});
+  var plan=myDoc&&myDoc.plan, elig=eligibleForPlan(myDoc);
+  planBox.append(h('div',{class:'job-top'},h('b',null,'Maintenance plan, '+PLAN_PRICE+' every month'),plan?pill(plan.status):null));
+  if(plan&&plan.status==='requested')planBox.append(h('p',null,'Your plan request is in. We will contact you to start it.'));
+  else if(plan&&plan.status==='active'){
+    planBox.append(h('p',null,'Your plan is active. We visit every month to maintain the front and back yard.'));
+    planBox.append(okUrl(PLAN_MANAGE_URL)
+      ?h('div',{class:'actions'},h('a',{class:'btn line small',href:PLAN_MANAGE_URL,target:'_blank',rel:'noopener'},'Manage or cancel my plan'))
+      :h('p',{class:'hint'},'To stop the plan at any time, call or text '+PHONE+'.'));
+  }
+  else if(plan&&plan.status==='paused')planBox.append(h('p',null,'Your plan is paused. Call or text '+PHONE+' to restart it.'));
+  else if(elig){
+    planBox.append(h('p',null,'You have booked with us before, so you can join. We keep your front and back yards maintained every month.'));
+    planBox.append(h('p',{class:'hint'},'Billed automatically each month. Cancel any time.'));
+    planBox.append(h('div',{class:'actions'},okUrl(PLAN_PAY_URL)
+      ?h('a',{class:'btn primary small',href:PLAN_PAY_URL,target:'_blank',rel:'noopener',onclick:requestPlan},'Subscribe, '+PLAN_PRICE+' a month')
+      :h('button',{class:'btn primary small',type:'button',onclick:requestPlan},'Request the maintenance plan')));
+  }else planBox.append(h('p',null,'The plan opens up once we have completed your first job. After that you can join here in one tap.'));
+  wrap.append(planBox);
+  if(!jobs.length){
+    wrap.append(h('div',{class:'empty'},h('p',null,'No bookings yet.'),h('div',{class:'actions',style:'justify-content:center;margin-top:12px'},h('a',{class:'btn primary small',href:'#book'},'Book your first cut'))));
+  }else{
+    jobs.slice().sort(function(a,b){return b.created-a.created;}).forEach(function(j){
+      var card=h('div',{class:'job'},
+        h('div',{class:'job-top'},h('b',null,prettyDate(j.date)+', '+j.window),pill(j.status)),
+        h('div',null,jobServices(j)),
+        h('div',{class:'meta'},(myDoc.address||'')+' · Estimate '+money(j.estimate!=null?j.estimate:jobEstimate(j))));
+      if(j.status==='new'||j.status==='confirmed')
+        card.append(h('div',{class:'actions'},h('button',{class:'btn line small',type:'button',onclick:function(){cancelMine(j.id);}},'Cancel this booking')));
+      wrap.append(card);
+    });
+  }
+  body.append(wrap);
+}
+function writeMine(mutator){
+  accErr='';
+  return queue(function(){
+    var ref=db.doc('bookings/'+uid);
+    return ref.get().then(function(s){
+      if(!s.exists)return;
+      var next=mutator(Object.assign({},s.data()));
+      next.updated=Date.now();
+      return ref.set(next);
+    });
+  }).catch(function(){accErr='That change did not save. Please try again, or call '+PHONE+'.';renderAccount();});
+}
+function requestPlan(){
+  writeMine(function(d){if(!eligibleForPlan(d))return d; d.plan={status:'requested',at:Date.now()};return d;});
+}
+function cancelMine(id){
+  writeMine(function(d){d.jobs=(d.jobs||[]).map(function(j){return j.id===id&&(j.status==='new'||j.status==='confirmed')?Object.assign({},j,{status:'cancelled'}):j;});return d;});
+}
+
+/* ---------- admin ---------- */
+var SITE_URL='https://claude.ai/artifact/WufZ2nZ1K6szw5Wq77mte8';
+var GROUPS=['Today','Tomorrow','This week','Later','Past','No date'];
+var admRefs=null, adminSearch='';
+function dayDiff(iso){var t=new Date();t.setHours(0,0,0,0);var d=new Date(iso+'T00:00:00');return Math.round((d-t)/86400000);}
+function groupName(iso){var n=dayDiff(iso);if(isNaN(n))return 'No date';if(n<0)return 'Past';if(n===0)return 'Today';if(n===1)return 'Tomorrow';if(n<=7)return 'This week';return 'Later';}
+function confirmText(c,j){
+  var first=(c.name||'there').split(' ')[0];
+  return 'Hi '+first+', it is Brothers Grass-Cutters. We can do your '+jobServices(j).toLowerCase()+' on '+prettyDate(j.date)+' ('+String(j.window).toLowerCase()+'). Estimated price '+money(j.estimate!=null?j.estimate:jobEstimate(j))+'. We confirm the final price before we start and you pay after the job. Reply YES to lock it in.';
+}
+function copyMsgBtn(label,text,host,kind){
+  var b=h('button',{type:'button',class:'btn small '+(kind||'line')},label);
+  b.addEventListener('click',function(){
+    function show(){
+      var hostEl=typeof host==='function'?host():host; if(!hostEl)return;
+      var old=hostEl.querySelector('.copy-fallback'); if(old)old.remove();
+      var pre=h('pre',{class:'copy-fallback'},text); hostEl.append(pre);
+      var r=document.createRange(); r.selectNodeContents(pre); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      b.textContent='Select and copy the text below';
+    }
+    try{navigator.clipboard.writeText(text).then(function(){b.textContent='Copied';},show);}catch(e){show();}
+  });
+  return b;
+}
+function mapLink(addr){
+  return h('a',{class:'btn line small',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr+', Australia'),target:'_blank',rel:'noopener'},'Open in Maps');
+}
+function confirmBtn(label,onYes){
+  var b=h('button',{type:'button',class:'btn small line'},label), t=null;
+  b.addEventListener('click',function(){
+    if(t){clearTimeout(t);t=null;onYes();return;}
+    b.textContent='Tap again to delete';
+    t=setTimeout(function(){t=null;b.textContent=label;},4000);
+  });
+  return b;
+}
+function deleteJob(u,id){adminWrite(u,function(d){d.jobs=(d.jobs||[]).filter(function(j){return j.id!==id;});return d;});}
+function deleteCustomer(u){
+  adminErr='';
+  return queue(function(){return db.doc('bookings/'+u).delete();})
+    .catch(function(){adminErr='That did not delete. Check your connection and try again.';renderAdmin();});
+}
+function buildAdminShell(){
+  var body=$('admBody'); body.textContent='';
+  var r=admRefs={stats:h('div'),err:h('div'),list:h('div',{class:'list'}),cust:h('div')};
+  var linkBox=h('div',{class:'notice',style:'margin-bottom:22px'},
+    h('b',null,'Customer link'),
+    h('p',{class:'meta'},'Give this link, or the QR handout, to customers. They see the same site you do without the Admin tab, which only you can see.'),
+    h('pre',null,SITE_URL));
+  linkBox.append(h('div',{class:'actions'},copyMsgBtn('Copy customer link',SITE_URL,linkBox,'primary'),copyMsgBtn('Copy direct booking link',SITE_URL+'#book',linkBox)));
+  var search=h('input',{type:'text',id:'admSearch',placeholder:'Search name, phone or address','aria-label':'Search bookings',autocomplete:'off'});
+  search.addEventListener('input',function(){adminSearch=search.value.trim().toLowerCase();renderAdmin();});
+  var sel=h('select',{id:'admFilter','aria-label':'Filter bookings'},
+    [['open','Needs action (new and confirmed)'],['all','All bookings'],['new','New'],['confirmed','Confirmed'],['done','Done'],['cancelled','Cancelled']].map(function(o){
+      var op=h('option',{value:o[0]},o[1]); if(o[0]===adminFilter)op.selected=true; return op;}));
+  sel.addEventListener('change',function(){adminFilter=sel.value;renderAdmin();});
+  var ADMIN_URL=SITE_URL+'#admin';
+  var adminBox=h('div',{class:'notice',style:'margin-bottom:22px'},
+    h('b',null,'Your private admin link'),
+    h('p',{class:'meta'},'Bookmark this on your phone to open this tab. It is not shown anywhere on the customer site. A customer who opens it lands on the home page and cannot see any bookings.'),
+    h('pre',null,ADMIN_URL));
+  adminBox.append(h('div',{class:'actions'},copyMsgBtn('Copy admin link',ADMIN_URL,adminBox,'primary')));
+  body.append(linkBox,adminBox,r.stats,r.err,h('div',{class:'toolbar'},search,sel),r.list,r.cust);
+}
+function matchesSearch(c){
+  if(!adminSearch)return true;
+  return [c.name,c.phone,c.email,c.address].join(' ').toLowerCase().indexOf(adminSearch)>=0;
+}
+function renderAdmin(){
+  if(!isAdmin)return;
+  if(!admRefs)buildAdminShell();
+  var r=admRefs;
+  r.err.textContent=''; if(adminErr)r.err.append(h('div',{class:'err',role:'alert'},adminErr));
+  if(!rows){r.list.textContent='Loading bookings...';return;}
+  var all=[];
+  rows.forEach(function(c){(c.jobs||[]).forEach(function(j){all.push({uid:c.uid,c:c,j:j});});});
+  var isOpen=function(x){return x.j.status==='new'||x.j.status==='confirmed';};
+  var est=function(x){return x.j.estimate!=null?x.j.estimate:jobEstimate(x.j);};
+  var sum=function(list){return list.reduce(function(t,x){return t+est(x);},0);};
+  var open=all.filter(isOpen), done=all.filter(function(x){return x.j.status==='done';});
+  var today=open.filter(function(x){return dayDiff(x.j.date)===0;});
+  var newCount=all.filter(function(x){return x.j.status==='new';}).length;
+  var active=rows.filter(function(c){return c.plan&&c.plan.status==='active';}).length;
+  var planReq=rows.filter(function(c){return c.plan&&c.plan.status==='requested';}).length;
+  r.stats.textContent=''; r.stats.className='stats';
+  [['Today',today.length],['New requests',newCount],['Open jobs value',money(sum(open))],['Done jobs value',money(sum(done))],['Active plans',active+(planReq?' (+'+planReq+' asking)':'')],['Customers',rows.length]].forEach(function(s){
+    r.stats.append(h('div',{class:'stat'},h('b',null,s[1]),h('span',null,s[0])));});
+  var shown=all.filter(function(x){
+    if(!matchesSearch(x.c))return false;
+    return adminFilter==='all'||(adminFilter==='open'?isOpen(x):x.j.status===adminFilter);
+  }).sort(function(a,b){return String(a.j.date).localeCompare(String(b.j.date))||a.j.created-b.j.created;});
+  r.list.textContent='';
+  if(!shown.length)r.list.append(h('div',{class:'empty'},all.length?'Nothing matches. Try another filter or search.':'No bookings yet. New requests appear here the moment a customer sends one.'));
+  GROUPS.forEach(function(g){
+    var items=shown.filter(function(x){return groupName(x.j.date)===g;});
+    if(!items.length)return;
+    r.list.append(h('h3',{class:'grp'},g+' ('+items.length+')'));
+    items.forEach(function(x){
+      var j=x.j,c=x.c,card,act=h('div',{class:'actions'});
+      if(j.status==='new')act.append(btn('Confirm','primary',x,'confirmed'));
+      if(j.status==='confirmed')act.append(btn('Mark done','primary',x,'done'));
+      if(isOpen(x)){
+        act.append(copyMsgBtn('Copy confirmation text',confirmText(c,j),function(){return card;}));
+        act.append(btn('Cancel','line',x,'cancelled'));
+      }
+      if(j.status==='cancelled'||j.status==='done'){act.append(btn('Reopen as new','line',x,'new'));act.append(confirmBtn('Delete',function(){deleteJob(x.uid,j.id);}));}
+      if(j.status==='done'&&!c.plan)act.append(copyMsgBtn('Copy plan invite',inviteText(c),function(){return card;},'primary'));
+      if(c.address)act.append(mapLink(c.address));
+      card=h('div',{class:'job'},
+        h('div',{class:'job-top'},h('b',null,prettyDate(j.date)+', '+j.window),pill(j.status)),
+        h('div',null,jobServices(j)+' · '+money(est(x))),
+        h('div',{class:'meta'},[c.name||'Unnamed',' · ',(c.phone||'no phone')+phoneTag(c.phone),c.email?' · '+c.email:'',' · ',c.address||'no address']),
+        j.notes?h('div',{class:'meta'},'Notes: '+j.notes):null,
+        act);
+      r.list.append(card);
+    });
+  });
+  var custs=rows.filter(matchesSearch).sort(function(a,b){return String(a.name||'').localeCompare(String(b.name||''));});
+  r.cust.textContent='';
+  if(custs.length){
+    r.cust.append(h('h2',{style:'font-size:1.4rem;margin:36px 0 8px'},'Customers'));
+    r.cust.append(h('p',{class:'hint',style:'margin:0 0 14px'},'Plan payments are taken by Stripe, not this page. Activate a plan here once you see the first payment come through.'));
+    var cl=h('div',{class:'list'});
+    custs.forEach(function(c){
+      var jobs=c.jobs||[], nDone=jobs.filter(function(j){return j.status==='done';}).length, card;
+      var a=h('div',{class:'actions'});
+      if(c.plan){
+        if(c.plan.status!=='active')a.append(planBtn('Activate','primary',c.uid,'active'));
+        if(c.plan.status==='active')a.append(planBtn('Pause','line',c.uid,'paused'));
+        a.append(planBtn('End plan','line',c.uid,null));
+      }else if(nDone)a.append(copyMsgBtn('Copy plan invite',inviteText(c),function(){return card;},'primary'));
+      if(c.address)a.append(mapLink(c.address));
+      a.append(confirmBtn('Delete customer',function(){deleteCustomer(c.uid);}));
+      card=h('div',{class:'job'},
+        h('div',{class:'job-top'},h('b',null,c.name||'Unnamed'),c.plan?pill(c.plan.status):h('span',{class:'hint'},nDone?'Eligible for plan':'Not yet eligible')),
+        h('div',{class:'meta'},[(c.phone||'no phone')+phoneTag(c.phone),c.email?' · '+c.email:'',' · ',c.address||'no address']),
+        h('div',{class:'meta'},jobs.length+' booking'+(jobs.length===1?'':'s')+', '+nDone+' done'),
+        a);
+      cl.append(card);
+    });
+    r.cust.append(cl);
+  }
+}
+function normPhone(p){var d=String(p||'').replace(/\D/g,'');if(d.indexOf('61')===0&&d.length===11)d='0'+d.slice(2);return d;}
+function phoneKind(p){var d=normPhone(p);if(/^04\d{8}$/.test(d))return 'mobile';if(/^0[2378]\d{8}$/.test(d))return 'landline';return null;}
+function phoneTag(p){var k=phoneKind(p);return k?' ('+k+' format ok)':' (check this number)';}
+function inviteText(c){
+  var first=(c.name||'there').split(' ')[0];
+  return 'Hi '+first+', thanks for choosing Brothers Grass-Cutters. You can now join our maintenance plan: '+PLAN_PRICE+' a month to keep your front and back yards sharp. Reply to this message and we will set it up. It is billed automatically each month and you can cancel any time. '+PHONE;
+}
+function inviteBtn(c,getCard){
+  var b=h('button',{type:'button',class:'btn small primary'},'Copy plan invite');
+  b.addEventListener('click',function(){
+    var t=inviteText(c);
+    function show(){
+      var card=getCard(); if(!card)return;
+      var old=card.querySelector('.invite-fallback'); if(old)old.remove();
+      var pre=h('pre',{class:'invite-fallback',style:'white-space:pre-wrap;margin:0;font:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px'},t);
+      card.append(pre);
+      var r=document.createRange(); r.selectNodeContents(pre); var sel=getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      b.textContent='Select and copy the text below';
+    }
+    try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied, paste it into a text or email';},show);}catch(e){show();}
+  });
+  return b;
+}
+function btn(label,kind,x,status){
+  return h('button',{type:'button',class:'btn small '+(kind==='primary'?'primary':'line'),onclick:function(){setJobStatus(x.uid,x.j.id,status);}},label);
+}
+function planBtn(label,kind,u,status){
+  return h('button',{type:'button',class:'btn small '+(kind==='primary'?'primary':'line'),onclick:function(){setPlan(u,status);}},label);
+}
+function adminWrite(u,mutator){
+  adminErr='';
+  return queue(function(){
+    var ref=db.doc('bookings/'+u);
+    return ref.get().then(function(s){
+      if(!s.exists)return;
+      var next=mutator(Object.assign({},s.data()));
+      next.updated=Date.now();
+      return ref.set(next);
+    });
+  }).catch(function(){adminErr='That change did not save. Check your connection and try again.';renderAdmin();});
+}
+function setJobStatus(u,id,status){
+  adminWrite(u,function(d){d.jobs=(d.jobs||[]).map(function(j){return j.id===id?Object.assign({},j,{status:status}):j;});return d;});
+}
+function setPlan(u,status){
+  adminWrite(u,function(d){if(status)d.plan={status:status,at:Date.now()};else delete d.plan;return d;});
+}
+
+/* ---------- start ---------- */
+route();updateEstimate();renderAccount();
+Promise.all([cap('user'),cap('db')]).then(function(r){
+  var user=r[0]; db=r[1];
+  if(!user)return null;
+  return Promise.all([user.id(),user.canEdit(),user.isOwner()]).then(function(v){
+    uid=v[0]; isAdmin=!!(v[1]||v[2]);
+  });
+}).then(function(){
+  route();renderAccount();
+  if(!db)return;
+  if(uid){
+    db.doc('bookings/'+uid).onSnapshot(function(s){
+      myDoc=s.exists?s.data():null; renderAccount();
+      if(myDoc&&!$('fName').value){
+        $('fName').value=myDoc.name||'';$('fPhone').value=myDoc.phone||'';
+        $('fEmail').value=myDoc.email||'';$('fAddress').value=myDoc.address||'';
+      }
+    },function(){});
+  }
+  if(isAdmin){
+    var t=setTimeout(function(){if(!rows){if(!admRefs)buildAdminShell();admRefs.list.textContent='Bookings are taking a while to load. Check your connection.';}},10000);
+    db.collection('bookings').onSnapshot(function(snap){
+      clearTimeout(t);
+      rows=snap.docs.map(function(d){return Object.assign({uid:d.id},d.data());});
+      renderAdmin();
+    },function(){clearTimeout(t);rows=[];adminErr='Bookings could not be loaded right now.';renderAdmin();});
+    renderAdmin();
+  }
+});
+})();
+</script>
+
+</body>
+</html>
