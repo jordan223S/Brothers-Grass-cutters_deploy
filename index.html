@@ -206,6 +206,7 @@ footer b{color:var(--fg)}
   body[data-v="book"]{padding-bottom:0}
 }
 </style>
+<style>[id*="netlify" i],[class*="netlify" i],iframe[src*="netlify" i],a[href*="netlify.com"]{display:none!important}</style>
 </head>
 <body data-v="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -661,5 +662,6 @@ if(first&&$(first)&&!$(first).hidden)setTimeout(function(){$(first).scrollIntoVi
 })();
 })();
 </script>
+<script>(function(){function k(){document.querySelectorAll('[id*="netlify" i],[class*="netlify" i],iframe[src*="netlify" i],a[href*="netlify.com"]').forEach(function(e){e.remove()})}k();new MutationObserver(k).observe(document.documentElement,{childList:true,subtree:true})})();</script>
 </body>
 </html>
