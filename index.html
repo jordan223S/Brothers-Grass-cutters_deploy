@@ -203,6 +203,15 @@ footer b{color:var(--fg)}
 .notice>pre{white-space:pre-wrap;word-break:break-all}
 [hidden]{display:none!important}
 
+
+/* ---- typical totals + promise ---- */
+.totals{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:grid;gap:6px}
+.totals .tot{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+.totals .kicker+.tot{border-top:0}
+.totals .tot b{font-family:var(--font-display);font-size:1.2rem;color:var(--accent);font-variant-numeric:tabular-nums}
+.promise{margin-top:14px;background:var(--accent-soft);border-left:5px solid var(--accent);border-radius:10px;padding:16px 18px}
+.promise b{font-family:var(--font-display);font-size:1.15rem}
+.promise p{margin-top:4px}
 </style>
 </head>
 <body>
@@ -233,7 +242,7 @@ footer b{color:var(--fg)}
       <div class="quote" role="group" aria-labelledby="qT">
         <div class="kicker" id="qT">Maintenance plan &middot; returning customers</div>
         <h2 class="plan-h">A fresh cut every month. No rebooking.</h2>
-        <div><span class="big">$49.99</span> <span class="hint">every month</span></div>
+        <div><span class="big">$49.99</span> <span class="hint">every month, about $1.65 a day</span></div>
         <ul>
           <li>Front and back yard maintained</li>
           <li>Open to customers we have already served</li>
@@ -297,6 +306,16 @@ footer b{color:var(--fg)}
     <div class="size"><h3>Small</h3><div class="amt">$50 <small>per yard</small></div><div class="bar"><i style="--w:33%"></i></div><p class="hint">Up to about 100 m&sup2;</p></div>
     <div class="size"><h3>Medium</h3><div class="amt">$75 <small>per yard</small></div><div class="bar"><i style="--w:66%"></i></div><p class="hint">About 100 to 250 m&sup2;</p></div>
     <div class="size"><h3>Large</h3><div class="amt">$100 <small>per yard</small></div><div class="bar"><i style="--w:100%"></i></div><p class="hint">250 m&sup2; and over</p></div>
+  </div>
+  <div class="totals" role="group" aria-label="Typical totals">
+    <div class="kicker">Typical totals</div>
+    <div class="tot"><span>Small front + small back</span><b>$100</b></div>
+    <div class="tot"><span>Medium front + medium back</span><b>$150</b></div>
+    <div class="tot"><span>Medium front + back + weed pulling</span><b>$175</b></div>
+  </div>
+  <div class="promise">
+    <b>Our promise</b>
+    <p>We confirm your price before we start. You pay after the job. Not happy? Tell us and we will come back and fix it.</p>
   </div>
 </section>
 
@@ -378,7 +397,7 @@ footer b{color:var(--fg)}
 <section data-view="plan" hidden aria-labelledby="planPageH">
   <div class="sec-head">
     <h1 class="view-title" id="planPageH">Monthly maintenance plan</h1>
-    <p>We keep your front and back yards tidy for $49.99 a month. It is open to customers we have already done a job for.</p>
+    <p>We keep your front and back yards tidy for $49.99 a month, about $1.65 a day. One visit for both yards is $100 to $200 on our normal price list. The plan is open to customers we have already done a job for.</p>
   </div>
   <ul class="points" style="margin-bottom:28px">
     <li><b>Billed automatically</b><span>One payment each month through a secure payment link. Cancel any time.</span></li>
