@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Admin | Brothers Grass-Cutters</title>
+<style>
+:root{--bg:#EEF1EA;--surface:#FAFBF8;--fg:#17231B;--muted:#55615A;--line:#D7DDCE;--accent:#1F7A3E;--accent-soft:#DCEADF;--hero:#1B5F35;--pop:#F5B800;
+  --new:#9A6A00;--new-bg:#FBF0D3;--ok:#1E7A45;--ok-bg:#E1F1E7;--done:#41566B;--done-bg:#E3EAF1;--bad:#A62A22;--bad-bg:#F8E1DE;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--hero);color:#fff;padding:16px max(16px,env(safe-area-inset-left))}
+header .in{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:1.15rem}
+header a{color:#D3E5D8}
+main{max-width:900px;margin:auto;padding:20px max(16px,env(safe-area-inset-left)) 60px}
+.btn{font:inherit;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);border-radius:10px;padding:9px 16px;min-height:42px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.small{padding:6px 12px;min-height:36px;font-size:.9rem}
+.btn:disabled{opacity:.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input,select{font:inherit;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;background:var(--surface);color:var(--fg);width:100%}
+.login{max-width:380px;margin:60px auto;display:grid;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px}
+.err{color:var(--bad);min-height:1.4em}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px}
+.stat{background:var(--surface);border-top:3px solid var(--accent);border-radius:6px;padding:12px 14px}
+.stat b{display:block;font-size:1.9rem;font-variant-numeric:tabular-nums;line-height:1.1}
+.stat span{color:var(--muted);font-size:.85rem}
+.week{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:22px}
+.week h2,.list h2{font-size:1rem;margin:0 0 8px}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:90px}
+.bar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:.75rem;color:var(--muted)}
+.bar i{display:block;width:100%;background:var(--accent);border-radius:4px 4px 0 0;min-height:2px}
+.bar em{font-style:normal;color:var(--fg);font-weight:700}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input{flex:1 1 200px;width:auto}.toolbar select{width:auto;min-width:160px}
+.list{display:grid;gap:12px}
+.job{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.top b{font-size:1.1rem}
+.meta{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:700;text-transform:uppercase;margin-left:6px}
+.pill.new{background:var(--new-bg);color:var(--new)}.pill.confirmed{background:var(--ok-bg);color:var(--ok)}
+.pill.done{background:var(--done-bg);color:var(--done)}.pill.cancelled{background:var(--bad-bg);color:var(--bad)}
+.pill.plan{background:var(--accent-soft);color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.empty{border:1.5px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted)}
+a{color:var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="in"><b>Brothers Grass-Cutters admin</b><span><a href="/">View website</a> &nbsp; <button class="btn small" id="logout" hidden>Log out</button></span></div></header>
+<main>
+  <form class="login" id="login">
+    <b>Admin login</b>
+    <label for="pw" class="meta">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div class="err" id="loginErr" role="alert"></div>
+    <button class="btn primary" type="submit">Log in</button>
+  </form>
+
+  <div id="app" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="week"><h2>Visits, last 7 days <span class="meta">(QR scans under each day)</span></h2><div class="bars" id="bars"></div></div>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search name, phone or address" aria-label="Search">
+      <select id="filter" aria-label="Filter">
+        <option value="open">Needs action (new and confirmed)</option>
+        <option value="all">Everything</option>
+        <option value="new">New</option><option value="confirmed">Confirmed</option>
+        <option value="done">Done</option><option value="cancelled">Cancelled</option>
+        <option value="plan">Monthly plan requests</option>
+      </select>
+      <button class="btn" id="refresh">Refresh</button>
+    </div>
+    <div class="err" id="appErr" role="alert"></div>
+    <div class="list" id="list"></div>
+  </div>
+</main>
+<script>
+(function(){
+'use strict';
+var pw=''; try{pw=sessionStorage.getItem('bgc_admin')||'';}catch(e){}
+var items=[], stats=null, timer=null;
+function $(id){return document.getElementById(id);}
+function h(tag,props){
+  var el=document.createElement(tag), kids=Array.prototype.slice.call(arguments,2), k;
+  props=props||{};
+  for(k in props){var v=props[k];
+    if(k==='class')el.className=v;
+    else if(k.indexOf('on')===0)el.addEventListener(k.slice(2),v);
+    else if(v!==false&&v!=null)el.setAttribute(k,v===true?'':v);}
+  (function add(l){l.forEach(function(c){if(Array.isArray(c))return add(c);if(c==null||c===false)return;el.append(c.nodeType?c:document.createTextNode(String(c)));});})(kids);
+  return el;
+}
+function api(method,body){
+  return fetch('/api/admin',{method:method,headers:{'x-admin-password':pw,'content-type':'application/json'},body:body?JSON.stringify(body):undefined})
+    .then(function(r){if(r.status===401)throw new Error('auth');if(!r.ok)throw new Error('http '+r.status);return r.json();});
+}
+function load(){
+  return api('GET').then(function(d){items=d.items||[];stats=d.stats;$('appErr').textContent='';render();})
+  .catch(function(e){
+    if(e.message==='auth'){logout('Wrong password.');}
+    else $('appErr').textContent='Could not load bookings. Check your connection and tap Refresh.';
+  });
+}
+function show(on){$('login').hidden=on;$('app').hidden=!on;$('logout').hidden=!on;}
+function logout(msg){
+  pw='';try{sessionStorage.removeItem('bgc_admin');}catch(e){}
+  clearInterval(timer);show(false);$('loginErr').textContent=msg||'';
+}
+$('login').addEventListener('submit',function(e){
+  e.preventDefault();pw=$('pw').value;$('loginErr').textContent='';
+  api('GET').then(function(d){
+    try{sessionStorage.setItem('bgc_admin',pw);}catch(x){}
+    $('pw').value='';show(true);items=d.items||[];stats=d.stats;render();
+    timer=setInterval(load,60000);
+  }).catch(function(err){$('loginErr').textContent=err.message==='auth'?'Wrong password.':'Could not reach the server. Try again.';});
+});
+$('logout').addEventListener('click',function(){logout('');});
+$('refresh').addEventListener('click',load);
+$('search').addEventListener('input',render);
+$('filter').addEventListener('change',render);
+
+function pretty(iso){var d=new Date(iso+'T00:00:00');return isNaN(d)?iso:d.toLocaleDateString('en-AU',{weekday:'short',day:'numeric',month:'short'});}
+function when(iso){var d=new Date(iso);return isNaN(d)?'':d.toLocaleString('en-AU',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});}
+function mapUrl(a){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a+', Australia');}
+function digits(p){return String(p||'').replace(/[^\d+]/g,'');}
+function confirmText(j){
+  var first=(j.name||'there').split(' ')[0];
+  return 'Hi '+first+', it is Brothers Grass-Cutters. We can do your '+(j.services||'lawn').toLowerCase()+' on '+(j.preferred_day?pretty(j.preferred_day):'your chosen day')+' ('+String(j.preferred_time||'any time').toLowerCase()+'). Estimated price '+(j.estimate||'to be confirmed')+'. We confirm the final price before we start and you pay after the job. Reply YES to lock it in.';
+}
+function setStatus(j,s){api('POST',{action:'status',id:j.id,status:s}).then(load).catch(function(){$('appErr').textContent='That change did not save. Try again.';});}
+function del(j){api('POST',{action:'delete',id:j.id}).then(load).catch(function(){$('appErr').textContent='That did not delete. Try again.';});}
+function copyBtn(label,text){
+  var b=h('button',{type:'button',class:'btn small'},label);
+  b.addEventListener('click',function(){
+    try{navigator.clipboard.writeText(text).then(function(){b.textContent='Copied';},function(){b.textContent='Copy failed';});}catch(e){b.textContent='Copy failed';}
+  });
+  return b;
+}
+function delBtn(j){
+  var b=h('button',{type:'button',class:'btn small'},'Delete'),t=null;
+  b.addEventListener('click',function(){
+    if(t){clearTimeout(t);t=null;del(j);return;}
+    b.textContent='Tap again to delete';t=setTimeout(function(){t=null;b.textContent='Delete';},4000);
+  });
+  return b;
+}
+function render(){
+  if(!stats)return;
+  var s=$('stats');s.textContent='';
+  var open=items.filter(function(j){return j.type!=='plan'&&(j.status==='new'||j.status==='confirmed');}).length;
+  var fresh=items.filter(function(j){return j.status==='new';}).length;
+  [['Visits (all time)',stats.views],['QR scans (all time)',stats.scans],['Visits today',stats.today.views],['Scans today',stats.today.scans],['New requests',fresh],['Open jobs',open]].forEach(function(x){
+    s.append(h('div',{class:'stat'},h('b',null,x[1]),h('span',null,x[0])));
+  });
+  var bars=$('bars');bars.textContent='';
+  var max=Math.max.apply(null,stats.last7.map(function(d){return d.views;}).concat([1]));
+  stats.last7.forEach(function(d){
+    var wk=new Date(d.day+'T00:00:00').toLocaleDateString('en-AU',{weekday:'short'});
+    bars.append(h('div',{class:'bar',title:d.day+': '+d.views+' visits, '+d.scans+' scans'},
+      h('em',null,d.views),h('i',{style:'height:'+Math.round(d.views/max*60)+'px'}),h('span',null,wk),h('span',null,d.scans+' QR')));
+  });
+  var q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+  var shown=items.filter(function(j){
+    if(q&&[j.name,j.phone,j.address,j.email].join(' ').toLowerCase().indexOf(q)<0)return false;
+    if(f==='all')return true;
+    if(f==='plan')return j.type==='plan';
+    if(f==='open')return j.status==='new'||j.status==='confirmed';
+    return j.status===f;
+  });
+  var list=$('list');list.textContent='';
+  if(!shown.length){list.append(h('div',{class:'empty'},items.length?'Nothing matches. Try another filter.':'No requests yet. New ones appear here as soon as a customer sends them.'));return;}
+  shown.forEach(function(j){
+    var act=h('div',{class:'actions'});
+    if(j.status==='new')act.append(h('button',{type:'button',class:'btn small primary',onclick:function(){setStatus(j,'confirmed');}},'Confirm'));
+    if(j.status==='confirmed')act.append(h('button',{type:'button',class:'btn small primary',onclick:function(){setStatus(j,'done');}},'Mark done'));
+    if(j.status==='new'||j.status==='confirmed')act.append(h('button',{type:'button',class:'btn small',onclick:function(){setStatus(j,'cancelled');}},'Cancel'));
+    if(j.status==='done'||j.status==='cancelled')act.append(h('button',{type:'button',class:'btn small',onclick:function(){setStatus(j,'new');}},'Reopen'));
+    if(j.type!=='plan')act.append(copyBtn('Copy confirmation text',confirmText(j)));
+    act.append(h('a',{class:'btn small',href:mapUrl(j.address),target:'_blank',rel:'noopener',style:'text-decoration:none;display:inline-flex;align-items:center'},'Open in Maps'));
+    act.append(delBtn(j));
+    var phone=digits(j.phone);
+    list.append(h('div',{class:'job'},
+      h('div',{class:'top'},h('b',null,j.name||'No name'),h('span',null,when(j.created),h('span',{class:'pill '+(j.type==='plan'?'plan':j.status)},j.type==='plan'?'Plan request':j.status))),
+      h('div',null,j.type==='plan'?'Monthly plan request':(j.services||'No services listed')),
+      h('div',{class:'meta'},[phone?h('a',{href:'tel:'+phone},j.phone):j.phone,' · ',j.address,j.email?' · '+j.email:'']),
+      j.type==='plan'?(j.last_cut?h('div',{class:'meta'},'Last cut: '+j.last_cut):null):h('div',{class:'meta'},'Wants '+(j.preferred_day?pretty(j.preferred_day):'no date')+', '+(j.preferred_time||'any time')+' · Estimate '+(j.estimate||'n/a')),
+      j.notes?h('div',{class:'meta'},'Notes: '+j.notes):null,
+      act));
+  });
+}
+if(pw){api('GET').then(function(d){show(true);items=d.items||[];stats=d.stats;render();timer=setInterval(load,60000);}).catch(function(){logout('');});}
+})();
+</script>
+</body>
+</html>

@@ -1,26 +1,25 @@
 # Brothers Grass-Cutters
 
-Website for Brothers Grass-Cutters, a lawn mowing business in Truganina serving all of Melbourne.
+Website for Brothers Grass-Cutters, a lawn mowing business in Truganina serving all of Melbourne. Hosted on Netlify and deployed automatically from this repository: every push to `main` goes live.
 
-- `index.html` is the whole site in one file: services, a booking request form with a live estimate, and a monthly plan request form.
-- `assets/` holds the logo and the A5 flyer.
+## Files
+- `index.html` is the whole public site: services, booking request form with a live estimate, and the monthly plan request form.
+- `admin.html` is the admin page, at `/admin`. It asks for a password.
+- `netlify/functions/submit.mjs` saves booking and plan requests (`/api/submit`).
+- `netlify/functions/admin.mjs` lists bookings and counts, changes a status, deletes (`/api/admin`, password required).
+- `netlify/functions/hit.mjs` counts visits (`/api/hit`).
+- `netlify.toml` and `package.json` tell Netlify where the functions are and what they need.
+- `logo.svg`, `flyer-A5.png` and `flyer-A5.pdf` are the brand files.
 
-## How bookings reach you
-Both forms (`booking` and `plan-request`) are Netlify Forms. When someone submits one, it appears in the Netlify dashboard under Forms, and you can be emailed each time. Every booking includes a Google Maps link to the address. If a form cannot send, the customer sees a summary to text to 0478 119 382.
+Bookings and counts are stored in Netlify Blobs, part of the same Netlify site. There is nothing else to sign up for.
 
-## Deploy on Netlify
-1. Put these files in the root of the GitHub repository (index.html at the top level, not inside a folder).
-2. On netlify.com choose Add new site, Import an existing project, GitHub, then pick this repository.
-3. Leave the build command and publish directory empty and deploy.
-4. In Site configuration, change the site name, for example brothersgrasscutters, to get brothersgrasscutters.netlify.app.
-5. After the first deploy, open Forms in the Netlify dashboard. `booking` and `plan-request` should be listed. If not, trigger a redeploy.
-6. Add an email alert: Forms, Form notifications, Add notification, Email notification, pick each form and enter your email.
-7. Send a test booking from your phone and check it arrives.
+## Admin
+Go to `/admin` on the site and enter the password. You see visits, QR scans, every booking and every monthly plan request, with buttons to confirm, mark done, cancel, copy a confirmation text, open the address in Maps, and delete.
 
-Menu names on Netlify can change slightly over time.
+The password is stored in `netlify/functions/admin.mjs` only as a salted one-way hash, so it is safe in a public repo. To change it, set an environment variable named `ADMIN_PASSWORD` in Netlify (Site configuration, Environment variables). When that variable exists it is used instead of the stored hash.
+
+## Counting QR scans
+A visit is counted once per device per day. A visit counts as a QR scan when the address ends in `?src=qr`, for example `https://brothers-grass-cutters.netlify.app/?src=qr`. Make the QR code on the flyer point to that address. Visits that arrive without `?src=qr` count as normal website visits.
 
 ## Monthly plan
 The plan form collects requests only. After checking the customer has booked before, send them your Stripe payment link by text. Stripe handles the monthly charge and lets customers cancel.
-
-## Not included
-There are no customer accounts, in-site admin page or automatic re-cut reminders. The Netlify Forms list is your booking list, and it can usually be exported as a CSV.
