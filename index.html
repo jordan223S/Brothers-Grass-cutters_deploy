@@ -197,14 +197,7 @@ fieldset.group legend{font-weight:700;font-size:.92rem;padding:0 6px}
 /* footer + mobile bar */
 footer{border-top:1px solid var(--line);margin-top:24px;padding-block:28px 40px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 28px}
 footer b{color:var(--fg)}
-.stick{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;gap:10px;padding:10px max(12px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
-.stick .btn{flex:1}
-@media (max-width:720px){
-  .stick{display:flex}
-  body{padding-bottom:76px}
-  body[data-v="book"] .stick{display:none}
-  body[data-v="book"]{padding-bottom:0}
-}
+
 </style>
 <style>[id*="netlify" i],[class*="netlify" i],iframe[src*="netlify" i],a[href*="netlify.com"]{display:none!important}</style>
 </head>
@@ -466,7 +459,6 @@ footer b{color:var(--fg)}
 </footer>
 </div>
 
-<div class="stick"><a class="btn primary" href="#book">Get a free quote</a><a class="btn line" href="tel:0478119382">Call us</a></div>
 
 <script>
 (function(){
