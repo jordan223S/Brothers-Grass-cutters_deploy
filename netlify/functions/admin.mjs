@@ -32,7 +32,7 @@ const STATUSES = ['new', 'confirmed', 'done', 'cancelled'];
 const ID = /^\d{13}-[a-z0-9]+$/;
 
 async function readStats() {
-  const { blobs } = await getStore('hits').list();
+  const { blobs } = await getStore({ name: 'hits', consistency: 'strong' }).list();
   const today = new Date().toLocaleDateString('en-CA', { timeZone: 'Australia/Melbourne' });
   const days = {};
   let views = 0;
@@ -63,7 +63,8 @@ export default async (req) => {
     return json({ error: 'Wrong password' }, 401);
   }
 
-  const store = getStore('submissions');
+  // "strong" so a booking that was just sent shows up straight away, not up to a minute later.
+  const store = getStore({ name: 'submissions', consistency: 'strong' });
 
   if (req.method === 'GET') {
     const { blobs } = await store.list();

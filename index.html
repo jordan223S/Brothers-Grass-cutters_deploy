@@ -487,7 +487,14 @@ function copyButton(text,pre){
 function notice(boxId,warn,title,body,extra){
   var box=$(boxId); box.textContent='';
   box.append(h('div',{class:'notice'+(warn?' warn':''),style:'margin-bottom:22px',role:'status'},h('b',null,title),h('p',null,body),extra));
-  box.scrollIntoView({block:'nearest'});
+  box.scrollIntoView({block:'start',behavior:'smooth'});
+}
+/* After a successful send, swap the form for the confirmation so it is obvious it worked. */
+function sent(boxId,formId,title,body){
+  var again=h('button',{type:'button',class:'btn line small'},'Send another request');
+  again.addEventListener('click',function(){$(boxId).textContent='';$(formId).hidden=false;});
+  notice(boxId,false,title,body,h('div',{class:'actions'},again));
+  $(formId).hidden=true;
 }
 function fallback(boxId,text){
   var pre=h('pre',null,text);
@@ -510,9 +517,9 @@ $('bookForm').addEventListener('submit',function(e){
   var summary=['Booking request, Brothers Grass-Cutters','Name: '+c.name,'Phone: '+c.phone,c.email?'Email: '+c.email:null,'Address: '+c.address,'Services: '+services.join(', '),'Preferred: '+prettyDate(date)+', '+win,notes?'Notes: '+notes:null,'Estimate: '+money(estimate())].filter(Boolean).join('\n');
   var btn=$('submitBtn'); btn.disabled=true; btn.textContent='Sending...';
   post($('bookForm')).then(function(){
-    notice('bookNotice',false,'Request received','Thanks '+c.name.split(' ')[0]+'. We will contact you on '+c.phone+' to confirm your day.');
     $('bookForm').reset(); updateEstimate();
-  }).catch(function(){fallback('bookNotice',summary);})
+    sent('bookNotice','bookForm','✓ Booking request sent','Thanks '+c.name.split(' ')[0]+'. We have your request and will contact you on '+c.phone+' to confirm your day.');
+  },function(){fallback('bookNotice',summary);})
   .then(function(){btn.disabled=false;btn.textContent='Send booking request';});
 });
 
@@ -528,9 +535,9 @@ $('planForm').addEventListener('submit',function(e){
   var summary=['Monthly plan request, Brothers Grass-Cutters','Name: '+c.name,'Phone: '+c.phone,c.email?'Email: '+c.email:null,'Address: '+c.address,c.last?'Last cut: '+c.last:null].filter(Boolean).join('\n');
   var btn=$('planBtn'); btn.disabled=true; btn.textContent='Sending...';
   post($('planForm')).then(function(){
-    notice('planNotice',false,'Plan request received','Thanks '+c.name.split(' ')[0]+'. We will check your booking history and text you '+c.phone+' with the payment link.');
     $('planForm').reset();
-  }).catch(function(){fallback('planNotice',summary);})
+    sent('planNotice','planForm','✓ Plan request sent','Thanks '+c.name.split(' ')[0]+'. We will check your booking history and text you on '+c.phone+' with the payment link.');
+  },function(){fallback('planNotice',summary);})
   .then(function(){btn.disabled=false;btn.textContent='Request the plan';});
 });
 
