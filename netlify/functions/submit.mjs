@@ -45,6 +45,7 @@ export default async (req) => {
     front_yard: clean(body.front_yard, 20),
     back_yard: clean(body.back_yard, 20),
     weed_pulling: body.weed_pulling ? 'Yes' : '',
+    first_time: body.first_time ? 'Yes' : '',
     preferred_day: clean(body.preferred_day, 20),
     preferred_time: clean(body.preferred_time, 20),
     notes: clean(body.notes, 1000),

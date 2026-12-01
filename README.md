@@ -3,13 +3,15 @@
 Website for Brothers Grass-Cutters, a lawn mowing business in Truganina serving all of Melbourne. Hosted on Netlify and deployed automatically from this repository: every push to `main` goes live.
 
 ## Files
-- `index.html` is the whole public site: services, booking request form with a live estimate, and the monthly plan request form.
+- `index.html` is the whole public site: services with a free quote button, About us, the quote request form (tap-to-pick calendar), and the monthly plan request form.
+- `photos/` is where job photos go for the Our work slideshow (see `photos/README.md`). The slideshow stays hidden until there are photos.
+- `poster-A4-cut-into-4.pdf` is the poster. Print it on A4 and cut along the dashed lines for four A6 posters. Each QR code opens the site with `?src=qr`, so scans are counted.
 - `admin.html` is the admin page, at `/admin`. It asks for a password.
 - `netlify/functions/submit.mjs` saves booking and plan requests (`/api/submit`).
 - `netlify/functions/admin.mjs` lists bookings and counts, changes a status, deletes (`/api/admin`, password required).
 - `netlify/functions/hit.mjs` counts visits (`/api/hit`).
 - `netlify.toml` and `package.json` tell Netlify where the functions are and what they need.
-- `logo.svg`, `flyer-A5.png` and `flyer-A5.pdf` are the brand files.
+- `logo.svg`, `flyer-A5.png` and `flyer-A5.pdf` are the brand files. The old A5 flyer's QR code does not count scans.
 
 Bookings and counts are stored in Netlify Blobs, part of the same Netlify site. There is nothing else to sign up for.
 

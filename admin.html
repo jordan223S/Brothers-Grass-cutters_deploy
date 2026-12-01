@@ -130,7 +130,7 @@ function mapUrl(a){return 'https://www.google.com/maps/search/?api=1&query='+enc
 function digits(p){return String(p||'').replace(/[^\d+]/g,'');}
 function confirmText(j){
   var first=(j.name||'there').split(' ')[0];
-  return 'Hi '+first+', it is Brothers Grass-Cutters. We can do your '+(j.services||'lawn').toLowerCase()+' on '+(j.preferred_day?pretty(j.preferred_day):'your chosen day')+' ('+String(j.preferred_time||'any time').toLowerCase()+'). Estimated price '+(j.estimate||'to be confirmed')+'. We confirm the final price before we start and you pay after the job. Reply YES to lock it in.';
+  return 'Hi '+first+', it is Brothers Grass-Cutters. We can do your '+(j.services||'lawn').toLowerCase()+' on '+(j.preferred_day?pretty(j.preferred_day):'your chosen day')+' ('+String(j.preferred_time||'any time').toLowerCase()+')'+'.'+(j.estimate?' Estimated price '+j.estimate+'.':'')+(j.first_time?' Your first mow is 20% off.':'')+' We confirm the price before we start and you pay after the job. Reply YES to lock it in.';
 }
 function setStatus(j,s){api('POST',{action:'status',id:j.id,status:s}).then(load).catch(function(){$('appErr').textContent='That change did not save. Try again.';});}
 function del(j){api('POST',{action:'delete',id:j.id}).then(load).catch(function(){$('appErr').textContent='That did not delete. Try again.';});}
@@ -186,9 +186,9 @@ function render(){
     var phone=digits(j.phone);
     list.append(h('div',{class:'job'},
       h('div',{class:'top'},h('b',null,j.name||'No name'),h('span',null,when(j.created),h('span',{class:'pill '+(j.type==='plan'?'plan':j.status)},j.type==='plan'?'Plan request':j.status))),
-      h('div',null,j.type==='plan'?'Monthly plan request':(j.services||'No services listed')),
+      h('div',null,j.type==='plan'?'Monthly plan request':(j.services||'No services listed'),j.first_time?h('span',{class:'pill new'},'First customer, 20% off'):null),
       h('div',{class:'meta'},[phone?h('a',{href:'tel:'+phone},j.phone):j.phone,' · ',j.address,j.email?' · '+j.email:'']),
-      j.type==='plan'?(j.last_cut?h('div',{class:'meta'},'Last cut: '+j.last_cut):null):h('div',{class:'meta'},'Wants '+(j.preferred_day?pretty(j.preferred_day):'no date')+', '+(j.preferred_time||'any time')+' · Estimate '+(j.estimate||'n/a')),
+      j.type==='plan'?(j.last_cut?h('div',{class:'meta'},'Last cut: '+j.last_cut):null):h('div',{class:'meta'},'Wants '+(j.preferred_day?pretty(j.preferred_day):'no date')+', '+(j.preferred_time||'any time')+(j.estimate?' · Estimate '+j.estimate:'')),
       j.notes?h('div',{class:'meta'},'Notes: '+j.notes):null,
       act));
   });
